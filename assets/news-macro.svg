@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="bgMacro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bgMacro)"/>
+  <!-- Classical Central Bank Columns Silhouette -->
+  <g fill="#334155" opacity="0.55">
+    <polygon points="320,95 540,165 100,165"/>
+    <rect x="115" y="172" width="410" height="14"/>
+    <rect x="145" y="192" width="26" height="140"/><rect x="220" y="192" width="26" height="140"/>
+    <rect x="307" y="192" width="26" height="140"/><rect x="394" y="192" width="26" height="140"/>
+    <rect x="469" y="192" width="26" height="140"/>
+    <rect x="105" y="335" width="430" height="18"/>
+  </g>
+  <!-- Rate bars overlay -->
+  <g fill="#d4af37">
+    <rect x="165" y="255" width="38" height="75" rx="4" opacity="0.7"/>
+    <rect x="235" y="220" width="38" height="110" rx="4" opacity="0.82"/>
+    <rect x="305" y="195" width="38" height="135" rx="4" opacity="0.92"/>
+    <rect x="375" y="210" width="38" height="120" rx="4"/>
+    <rect x="445" y="232" width="38" height="98" rx="4" fill="#10b981"/>
+  </g>
+  <rect x="36" y="30" width="250" height="58" rx="8" fill="#0b1322" stroke="#d4af37" stroke-opacity="0.55"/>
+  <text x="54" y="55" fill="#fde68a" font-family="sans-serif" font-size="13" font-weight="700">FED INTEREST RATE • CPI</text>
+  <text x="54" y="78" fill="#ffffff" font-family="sans-serif" font-size="21" font-weight="700">4.25% – 4.50% <tspan fill="#34d399" font-size="13">-25 bps</tspan></text>
+</svg>

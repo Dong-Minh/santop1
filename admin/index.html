@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Quản Trị Tin Tức (/admin) — Thông Tin Sàn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css?v=2026a">
+</head>
+<body>
+  <!-- TOP ADMIN BAR -->
+  <header class="admin-topbar">
+    <div class="topbar-left">
+      <a href="../index.html" class="admin-brand" title="Về trang chủ">
+        <span class="brand-badge" aria-hidden="true">TS</span>
+        <span>
+          <strong>Thông Tin Sàn</strong>
+          <small>CMS QUẢN TRỊ BIÊN TẬP</small>
+        </span>
+      </a>
+      <span id="conn-pill" class="conn-pill is-local">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="conn-pill-text">Chế độ Nháp cục bộ</span>
+      </span>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" id="btn-open-github" class="btn-outline" command="show-modal" commandfor="github-dialog">
+        ⚙ Kết nối GitHub
+      </button>
+      <button type="button" id="btn-download-json" class="btn-outline" title="Tải file data/news.json dự phòng">
+        ⬇ Tải news.json
+      </button>
+      <a href="../tin-tuc.html" target="_blank" rel="noopener noreferrer" class="btn-outline">
+        Xem Tin tức ↗
+      </a>
+      <button type="button" id="btn-publish-all" class="btn-publish">
+        🚀 Xuất bản lên Web
+      </button>
+    </div>
+  </header>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="admin-toast" class="admin-toast" role="status" hidden></div>
+
+  <!-- MAIN 2-PANE CMS WORKSPACE -->
+  <div class="admin-shell">
+    <!-- LEFT SIDEBAR: ARTICLE LIST -->
+    <aside class="articles-sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-title-row">
+          <h1>Bài viết (<span id="article-count">0</span>)</h1>
+          <button type="button" id="btn-new-article" class="btn-new">+ Viết bài mới</button>
+        </div>
+        <input
+          id="admin-search-input"
+          type="search"
+          class="admin-search"
+          placeholder="Tìm tiêu đề hoặc chuyên mục..."
+          autocomplete="off"
+        >
+      </div>
+      <div id="articles-list" class="articles-list"></div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE: EDITOR & LIVE PREVIEW -->
+    <main class="editor-workspace">
+      <div class="editor-header-bar">
+        <div class="editor-tabs" role="tablist">
+          <button type="button" class="editor-tab is-active" role="tab" aria-selected="true" data-editor-tab="write">
+            ✍ Soạn thảo bài viết
+          </button>
+          <button type="button" class="editor-tab" role="tab" aria-selected="false" data-editor-tab="preview">
+            👁 Xem trước như trên web
+          </button>
+        </div>
+
+        <div class="editor-header-right">
+          <button type="button" id="btn-copy-link" class="btn-subtle" title="Copy đường dẫn chia sẻ bài viết">
+            🔗 Copy link bài
+          </button>
+          <button type="button" id="btn-save-draft" class="btn-save-local">
+            💾 Lưu vào danh sách
+          </button>
+          <button type="button" id="btn-delete-article" class="btn-danger-outline" title="Xóa bài viết đang mở">
+            🗑 Xóa bài
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: STRUCTURED EDITORIAL FORM (4-PART INVESTING.COM STANDARD) -->
+      <form id="article-form" class="editor-form">
+        <!-- Step 1: Headline + Meta -->
+        <section class="form-card">
+          <div class="card-step-head">
+            <span class="step-num">1</span>
+            <div>
+              <h2>Tiêu đề &amp; Phân loại bài viết</h2>
+              <p>Nên chứa từ khóa chính + con số cụ thể (55–75 ký tự) để tối ưu SEO Google &amp; Discover.</p>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="label-row">
+              <label for="f-title">Tiêu đề bài viết <span class="req">*</span></label>
+              <span id="title-counter" class="seo-counter">0 ký tự</span>
+            </div>
+            <input id="f-title" type="text" required placeholder="VD: Giá vàng XAU/USD vượt 2,700$ sau báo cáo việc làm Mỹ">
+          </div>
+
+          <div class="grid-3">
+            <div class="field-group">
+              <label for="f-category">Chuyên mục chính</label>
+              <select id="f-category">
+                <option value="forex">Tiền tệ (Forex)</option>
+                <option value="commodities">Hàng hoá (Vàng / Dầu)</option>
+                <option value="stocks">Chứng khoán</option>
+                <option value="macro">Kinh tế Vĩ mô</option>
+                <option value="crypto">Crypto</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="f-author">Tác giả / Biên tập viên</label>
+              <input id="f-author" type="text" value="Ban Phân Tích Thông Tin Sàn">
+            </div>
+
+            <div class="field-group">
+              <label for="f-time">Nhãn thời gian hiển thị</label>
+              <input id="f-time" type="text" value="Vừa đăng" placeholder="VD: 15 phút trước">
+            </div>
+          </div>
+
+          <div class="flags-row">
+            <label class="flag-check">
+              <input type="checkbox" id="f-featured">
+              <span><strong>Ghim Tin Tiêu điểm lớn</strong> (Hero đầu trang)</span>
+            </label>
+            <label class="flag-check">
+              <input type="checkbox" id="f-subhero">
+              <span>Hiện ở <strong>4 ô nổi bật</strong> dưới Hero</span>
+            </label>
+            <label class="flag-check">
+              <input type="checkbox" id="f-hot" checked>
+              <span>Tin Tức Nóng Hổi</span>
+            </label>
+            <label class="flag-check">
+              <input type="checkbox" id="f-popular">
+              <span>Tin Phổ biến Nhất</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Step 2: Cover Image -->
+        <section class="form-card">
+          <div class="card-step-head">
+            <span class="step-num">2</span>
+            <div>
+              <h2>Ảnh bìa bài viết</h2>
+              <p>Tải ảnh từ máy tính (tự động nén nhẹ cho web tải nhanh) hoặc chọn nhanh ảnh tài chính có sẵn.</p>
+            </div>
+          </div>
+
+          <div class="cover-editor-grid">
+            <div class="cover-preview-box">
+              <img id="cover-preview-img" src="../assets/news-gold.svg" alt="Ảnh bìa xem trước">
+            </div>
+            <div class="cover-controls">
+              <div class="upload-row">
+                <label class="btn-upload-file" for="f-image-file">
+                  📷 Tải ảnh từ máy tính
+                  <input id="f-image-file" type="file" accept="image/*" hidden>
+                </label>
+                <span id="upload-file-note" class="upload-note">Hỗ trợ JPG, PNG, WebP (tự nén &lt; 1200px)</span>
+              </div>
+
+              <div class="preset-thumbs">
+                <span class="preset-label">Chọn nhanh ảnh có sẵn:</span>
+                <div class="preset-btns">
+                  <button type="button" class="preset-btn" data-preset-img="assets/news-gold.svg">Vàng</button>
+                  <button type="button" class="preset-btn" data-preset-img="assets/news-forex.svg">Forex</button>
+                  <button type="button" class="preset-btn" data-preset-img="assets/news-stocks.svg">Chứng khoán</button>
+                  <button type="button" class="preset-btn" data-preset-img="assets/news-oil.svg">Dầu thô</button>
+                  <button type="button" class="preset-btn" data-preset-img="assets/news-macro.svg">Fed / Vĩ mô</button>
+                  <button type="button" class="preset-btn" data-preset-img="assets/news-crypto.svg">Crypto</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="f-image-url">Đường dẫn ảnh (tự điền hoặc dán link ảnh)</label>
+                <input id="f-image-url" type="text" value="assets/news-gold.svg" placeholder="assets/news-gold.svg hoặc https://...">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 3: Excerpt + 3 Bullet Highlights -->
+        <section class="form-card">
+          <div class="card-step-head">
+            <span class="step-num">3</span>
+            <div>
+              <h2>Tóm tắt &amp; 3 Điểm chính đáng chú ý</h2>
+              <p>Giúp trader nắm nhanh diễn biến chính chỉ trong 5 giây đọc đầu bài.</p>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="f-excerpt">Đoạn mô tả ngắn hiện ngoài danh sách tin <span class="req">*</span></label>
+            <textarea id="f-excerpt" rows="2" required placeholder="Thông Tin Sàn — Tóm tắt 1–2 câu súc tích về tin tức..."></textarea>
+          </div>
+
+          <div class="highlights-inputs">
+            <div class="field-group">
+              <label for="f-hl-1">Điểm chính 1</label>
+              <input id="f-hl-1" type="text" placeholder="VD: Giá vàng XAU/USD tăng +0.84% lên 2,684.50 USD/oz...">
+            </div>
+            <div class="field-group">
+              <label for="f-hl-2">Điểm chính 2</label>
+              <input id="f-hl-2" type="text" placeholder="VD: Chỉ số DXY giảm về 104.15 sau dữ liệu việc làm Mỹ...">
+            </div>
+            <div class="field-group">
+              <label for="f-hl-3">Điểm chính 3</label>
+              <input id="f-hl-3" type="text" placeholder="VD: Vùng hỗ trợ kỹ thuật quan trọng nằm quanh 2,655 USD/oz...">
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 4: Body Editor -->
+        <section class="form-card">
+          <div class="card-step-head">
+            <span class="step-num">4</span>
+            <div>
+              <h2>Nội dung bài viết chi tiết</h2>
+              <p>Khuyến nghị 350–600 từ, chia đoạn rõ ràng (nhấn Enter 2 lần để xuống đoạn mới). Hộp mở tài khoản Top 4 sàn IB sẽ <strong>tự động gắn cuối bài</strong>.</p>
+            </div>
+          </div>
+
+          <div class="md-toolbar" role="toolbar" aria-label="Công cụ định dạng văn bản">
+            <button type="button" data-md="bold" title="In đậm"><strong>B</strong> In đậm</button>
+            <button type="button" data-md="italic" title="In nghiêng"><em>I</em> In nghiêng</button>
+            <button type="button" data-md="heading" title="Tiêu đề mục nhỏ">H2 Tiêu đề phụ</button>
+            <button type="button" data-md="list" title="Danh sách gạch đầu dòng">• Gạch đầu dòng</button>
+            <button type="button" data-md="quote" title="Trích dẫn nổi bật">❝ Trích dẫn</button>
+            <span id="word-counter" class="word-counter">0 từ</span>
+          </div>
+
+          <textarea
+            id="f-body"
+            class="body-textarea"
+            rows="12"
+            required
+            placeholder="Nhập nội dung phân tích thị trường tại đây...&#10;&#10;## Phân tích kỹ thuật&#10;Nhấn Enter 2 lần để tách đoạn văn gọn gàng."
+          ></textarea>
+        </section>
+      </form>
+
+      <!-- TAB 2: LIVE PREVIEW -->
+      <div id="preview-pane" class="preview-pane" hidden></div>
+    </main>
+  </div>
+
+  <!-- GITHUB CONNECTION MODAL -->
+  <dialog id="github-dialog" class="admin-dialog" closedby="any" aria-labelledby="gh-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <h1 id="gh-dialog-title">Kết Nối GitHub (Tự Động Đăng Bài Lên santop1.website)</h1>
+        <p>Chỉ cần cài 1 lần trên máy nhân viên — bấm “Xuất bản lên Web” là 15 giây sau tự hiện bài mới.</p>
+      </div>
+      <form method="dialog">
+        <button type="submit" value="close" class="dialog-close" autofocus aria-label="Đóng">✕</button>
+      </form>
+    </div>
+
+    <form id="github-config-form" class="dialog-body">
+      <div class="field-group">
+        <label for="gh-repo">Tên kho GitHub (dạng <code>username/ten-repo</code>)</label>
+        <input id="gh-repo" type="text" required placeholder="VD: dongtriet36/santop1">
+      </div>
+      <div class="field-group">
+        <label for="gh-branch">Nhánh (Branch)</label>
+        <input id="gh-branch" type="text" value="main" required>
+      </div>
+      <div class="field-group">
+        <label for="gh-token">GitHub Personal Access Token (Fine-grained PAT)</label>
+        <input id="gh-token" type="password" required placeholder="github_pat_...">
+        <small class="field-hint">Token chỉ lưu an toàn trong trình duyệt máy này (localStorage), không bao giờ bị đẩy lên code công khai.</small>
+      </div>
+
+      <p id="gh-status-msg" class="gh-status-msg" hidden></p>
+
+      <div class="dialog-footer">
+        <button type="button" id="btn-disconnect-gh" class="btn-danger-outline">Ngắt kết nối</button>
+        <button type="submit" class="btn-publish">Kiểm tra &amp; Lưu kết nối</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../links-config.js?v=2026d"></script>
+  <script src="../news-data.js?v=2026d"></script>
+  <script src="admin.js?v=2026a"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="bgGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1408"/>
+      <stop offset="100%" stop-color="#36280d"/>
+    </linearGradient>
+    <linearGradient id="barTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#a16207"/>
+    </linearGradient>
+    <linearGradient id="barSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ca8a04"/>
+      <stop offset="100%" stop-color="#713f12"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bgGold)"/>
+  <circle cx="490" cy="110" r="140" fill="#f59e0b" opacity="0.12"/>
+  <path d="M30 295 L120 270 L210 280 L310 215 L410 225 L510 140 L610 115" fill="none" stroke="#fbbf24" stroke-width="3.5" opacity="0.7"/>
+  <!-- Gold Bullion Bars -->
+  <g transform="translate(80,210)">
+    <polygon points="30,0 185,0 215,52 0,52" fill="url(#barTop)"/>
+    <polygon points="0,52 215,52 205,82 10,82" fill="url(#barSide)"/>
+    <text x="108" y="34" text-anchor="middle" fill="#713f12" font-family="serif" font-size="18" font-weight="900">999.9 FINE GOLD</text>
+  </g>
+  <g transform="translate(275,230)">
+    <polygon points="30,0 185,0 215,52 0,52" fill="url(#barTop)"/>
+    <polygon points="0,52 215,52 205,82 10,82" fill="url(#barSide)"/>
+    <text x="108" y="34" text-anchor="middle" fill="#713f12" font-family="serif" font-size="18" font-weight="900">XAU / USD</text>
+  </g>
+  <g transform="translate(175,148)">
+    <polygon points="30,0 185,0 215,52 0,52" fill="url(#barTop)"/>
+    <polygon points="0,52 215,52 205,82 10,82" fill="url(#barSide)"/>
+    <text x="108" y="34" text-anchor="middle" fill="#713f12" font-family="serif" font-size="18" font-weight="900">1000g AU</text>
+  </g>
+  <rect x="36" y="32" width="225" height="58" rx="8" fill="#171207" stroke="#d4af37" stroke-opacity="0.6"/>
+  <text x="54" y="57" fill="#fcd34d" font-family="sans-serif" font-size="13" font-weight="700">XAU/USD • SPOT GOLD</text>
+  <text x="54" y="80" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="700">2,684.50 <tspan fill="#34d399" font-size="14">+0.84%</tspan></text>
+</svg>

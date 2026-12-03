@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="bgOil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1d26"/>
+      <stop offset="100%" stop-color="#133d4f"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bgOil)"/>
+  <path d="M0 305 Q80 285 160 305 T320 305 T480 305 T640 305 L640 400 L0 400 Z" fill="#0c4a6e" opacity="0.65"/>
+  <path d="M0 335 Q90 318 180 335 T360 335 T540 335 T640 335 L640 400 L0 400 Z" fill="#082f49" opacity="0.9"/>
+  <!-- Stylized Tanker / Container Ship -->
+  <polygon points="110,285 520,285 495,322 140,322" fill="#b91c1c"/>
+  <rect x="160" y="235" width="76" height="50" rx="3" fill="#0284c7"/>
+  <rect x="242" y="235" width="76" height="50" rx="3" fill="#d97706"/>
+  <rect x="324" y="235" width="76" height="50" rx="3" fill="#059669"/>
+  <rect x="200" y="190" width="76" height="45" rx="3" fill="#eab308"/>
+  <rect x="282" y="190" width="76" height="45" rx="3" fill="#2563eb"/>
+  <rect x="424" y="200" width="52" height="85" rx="3" fill="#e2e8f0"/>
+  <rect x="434" y="214" width="32" height="12" fill="#0f172a"/>
+  <rect x="36" y="32" width="235" height="58" rx="8" fill="#081a24" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="54" y="57" fill="#7dd3fc" font-family="sans-serif" font-size="13" font-weight="700">WTI CRUDE OIL • BRENT</text>
+  <text x="54" y="80" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="700">71.85$ <tspan fill="#34d399" font-size="14">+1.62%</tspan></text>
+</svg>

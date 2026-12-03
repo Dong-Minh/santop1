@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tin Tức Tài Chính, Forex, Vàng &amp; Chứng Khoán — Thông Tin Sàn</title>
+  <meta name="description" content="Cập nhật tin tức tài chính nóng hổi, phân tích Forex, giá vàng XAU/USD, dầu thô, chứng khoán Mỹ và Crypto mới nhất tại Thông Tin Sàn.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2026c">
+  <link rel="stylesheet" href="news.css?v=2026d">
+</head>
+<body>
+  <!-- TOP CREDIBILITY UTILITY BAR -->
+  <div class="top-utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Bản tin thị trường: <strong>Tháng 12/2026</strong></span>
+        <span class="utility-sep" aria-hidden="true">•</span>
+        <span class="utility-note">Cập nhật liên tục Forex, Vàng XAU/USD, Chứng khoán &amp; Vĩ mô toàn cầu</span>
+      </div>
+      <div class="utility-right">
+        <a href="index.html">Xếp hạng Top 4 sàn</a>
+        <a href="index.html#bang-so-sanh">Bảng so sánh</a>
+        <a href="index.html#faq">Hỏi đáp (FAQ)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY SITE HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Brand Logo -->
+      <a href="index.html" class="brand-logo" aria-label="Thông Tin Sàn — Trang chủ">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 34 34" width="34" height="34" fill="none">
+            <rect width="34" height="34" rx="8" fill="#0B1F3A"/>
+            <rect x="0.75" y="0.75" width="32.5" height="32.5" rx="7.25" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1.2"/>
+            <path d="M9.5 23.5V15.5M17 23.5V10M24.5 23.5V13" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M9.5 15.5 17 10l7.5 3" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="17" cy="10" r="2.2" fill="#10B981"/>
+          </svg>
+        </span>
+        <span class="brand-text-wrap">
+          <span class="brand-name">Thông Tin Sàn</span>
+          <span class="brand-tagline">FINANCIAL BROKER RATINGS</span>
+        </span>
+      </a>
+
+      <!-- Desktop Primary Navigation -->
+      <nav class="primary-nav" aria-label="Điều hướng chính">
+        <ul class="nav-list">
+          <!-- FOREX -->
+          <li class="nav-item">
+            <div class="nav-item-trigger">
+              <a href="index.html" class="nav-link">Forex</a>
+            </div>
+          </li>
+
+          <!-- TIN TỨC (Active) -->
+          <li class="nav-item is-active">
+            <div class="nav-item-trigger">
+              <a href="tin-tuc.html" class="nav-link" aria-current="page">Tin tức</a>
+            </div>
+          </li>
+
+          <!-- CRYPTO -->
+          <li class="nav-item">
+            <div class="nav-item-trigger">
+              <button type="button" class="nav-link nav-link-btn" data-news-filter-jump="crypto">Crypto</button>
+            </div>
+          </li>
+
+          <!-- CHỨNG KHOÁN -->
+          <li class="nav-item">
+            <div class="nav-item-trigger">
+              <button type="button" class="nav-link nav-link-btn" data-news-filter-jump="stocks">Chứng Khoán</button>
+            </div>
+          </li>
+
+          <!-- LIÊN HỆ -->
+          <li class="nav-item">
+            <div class="nav-item-trigger">
+              <button type="button" class="nav-link nav-link-btn" command="show-modal" commandfor="contact-dialog" data-open-contact>Liên Hệ</button>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Header Right: Search + Mobile Menu -->
+      <div class="header-actions">
+        <form class="header-search-form" role="search" data-news-search-form>
+          <label for="news-search-input" class="sr-only">Tìm kiếm tin tức tài chính</label>
+          <svg class="search-leading-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+          </svg>
+          <input
+            id="news-search-input"
+            type="search"
+            name="q"
+            class="header-search-input"
+            placeholder="Tìm tin vàng, Fed, EUR/USD..."
+            autocomplete="off"
+          >
+        </form>
+
+        <button
+          type="button"
+          class="mobile-menu-toggle"
+          popovertarget="mobile-drawer"
+          popovertargetaction="toggle"
+          aria-controls="mobile-drawer"
+          aria-label="Mở menu điều hướng"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Popover Drawer -->
+    <nav id="mobile-drawer" class="mobile-drawer" popover="auto" aria-label="Menu di động">
+      <div class="mobile-drawer-header">
+        <span class="mobile-drawer-title">Thông Tin Sàn</span>
+        <button
+          type="button"
+          class="mobile-drawer-close"
+          popovertarget="mobile-drawer"
+          popovertargetaction="hide"
+          aria-label="Đóng menu"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="mobile-drawer-search">
+        <form class="header-search-form" role="search" data-news-search-form>
+          <label for="mobile-news-search-input" class="sr-only">Tìm kiếm tin tức</label>
+          <svg class="search-leading-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+          </svg>
+          <input
+            id="mobile-news-search-input"
+            type="search"
+            name="q"
+            class="header-search-input"
+            placeholder="Tìm tin tức, Vàng, Fed..."
+            autocomplete="off"
+          >
+        </form>
+      </div>
+      <ul class="mobile-menu-list">
+        <li><a href="index.html">Forex (Bảng xếp hạng)</a></li>
+        <li><a href="tin-tuc.html" aria-current="page">Tin tức tài chính</a></li>
+        <li><button type="button" class="mobile-action-btn mobile-top-btn" data-news-filter-jump="forex" data-close-drawer>Tin Tiền tệ (Forex)</button></li>
+        <li><button type="button" class="mobile-action-btn mobile-top-btn" data-news-filter-jump="commodities" data-close-drawer>Tin Hàng hoá (Vàng/Dầu)</button></li>
+        <li><button type="button" class="mobile-action-btn mobile-top-btn" data-news-filter-jump="stocks" data-close-drawer>Tin Chứng khoán</button></li>
+        <li><button type="button" class="mobile-action-btn mobile-top-btn" data-news-filter-jump="crypto" data-close-drawer>Tin Crypto</button></li>
+        <li><button type="button" class="mobile-action-btn mobile-top-btn" data-open-contact data-close-drawer>Liên Hệ</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- INVESTING.COM-STYLE SUB-CATEGORY BAR -->
+  <div class="news-subnav-bar" role="navigation" aria-label="Chuyên mục tin tức">
+    <div class="container">
+      <div class="news-subnav-list" id="news-subnav-list">
+        <button type="button" class="subnav-chip is-active" data-news-cat="latest">Tin Mới nhận</button>
+        <button type="button" class="subnav-chip" data-news-cat="popular">Tin Phổ biến Nhất</button>
+        <button type="button" class="subnav-chip" data-news-cat="hot">Tin Tức Nóng Hổi</button>
+        <button type="button" class="subnav-chip" data-news-cat="forex">Tiền tệ</button>
+        <button type="button" class="subnav-chip" data-news-cat="commodities">Hàng hoá</button>
+        <button type="button" class="subnav-chip" data-news-cat="stocks">Chứng khoán</button>
+        <button type="button" class="subnav-chip" data-news-cat="macro">Kinh tế</button>
+        <button type="button" class="subnav-chip" data-news-cat="crypto">Crypto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN EDITORIAL NEWS CONTENT -->
+  <main class="news-main-shell">
+    <div class="container">
+      <div class="news-layout-grid">
+        <!-- LEFT MAIN COLUMN -->
+        <div class="news-primary-col">
+          <!-- Section 1: Tin Tài chính (Featured + 4 Sub-Hero Cards) -->
+          <section aria-labelledby="news-hero-heading">
+            <div class="news-section-head">
+              <h1 id="news-hero-heading" class="news-page-title">Tin Tài chính</h1>
+              <span class="news-section-sub">Cập nhật liên tục • Nguồn Thông Tin Sàn</span>
+            </div>
+
+            <div id="featured-story-mount"></div>
+            <div id="subhero-grid-mount" class="subhero-grid"></div>
+          </section>
+
+          <!-- Section 2: Tất cả các Tin Tức (Investing.com Tabbed Feed) -->
+          <section id="tat-ca-tin-tuc" class="all-news-box" aria-labelledby="all-news-heading">
+            <h2 id="all-news-heading" class="all-news-heading">Tất cả các Tin Tức</h2>
+
+            <div class="news-tabs-bar" role="tablist" aria-label="Lọc danh sách tin tức">
+              <button type="button" class="news-tab-btn is-active" role="tab" aria-selected="true" data-news-cat="latest">Tin Mới nhận</button>
+              <button type="button" class="news-tab-btn" role="tab" aria-selected="false" data-news-cat="popular">Tin Phổ biến Nhất</button>
+              <button type="button" class="news-tab-btn" role="tab" aria-selected="false" data-news-cat="hot">Tin Tức Nóng Hổi</button>
+              <button type="button" class="news-tab-btn" role="tab" aria-selected="false" data-news-cat="forex">Tiền tệ</button>
+              <button type="button" class="news-tab-btn" role="tab" aria-selected="false" data-news-cat="commodities">Hàng hoá</button>
+              <button type="button" class="news-tab-btn" role="tab" aria-selected="false" data-news-cat="stocks">Chứng khoán</button>
+              <button type="button" class="news-tab-btn" role="tab" aria-selected="false" data-news-cat="macro">Kinh tế</button>
+              <button type="button" class="news-tab-btn" role="tab" aria-selected="false" data-news-cat="crypto">Crypto</button>
+            </div>
+
+            <div id="news-feed-mount" class="news-feed-list"></div>
+          </section>
+        </div>
+
+        <!-- RIGHT SIDEBAR (Market Quotes + Top 4 IB Brokers) -->
+        <aside class="news-sidebar" aria-label="Thị trường &amp; Sàn uy tín">
+          <!-- Widget 1: Market Snapshot (Investing.com style) -->
+          <div class="sidebar-widget">
+            <div class="widget-header">
+              <h2 class="widget-title">Thị Trường Nhanh</h2>
+              <span class="widget-live-badge"><span class="live-dot" aria-hidden="true"></span> Tham khảo</span>
+            </div>
+
+            <div class="market-tabs" role="tablist" aria-label="Nhóm tài sản">
+              <button type="button" class="market-tab-btn is-active" role="tab" aria-selected="true" data-market-tab="forex">Tiền tệ</button>
+              <button type="button" class="market-tab-btn" role="tab" aria-selected="false" data-market-tab="commodities">Hàng hóa</button>
+              <button type="button" class="market-tab-btn" role="tab" aria-selected="false" data-market-tab="indices">Chỉ số</button>
+              <button type="button" class="market-tab-btn" role="tab" aria-selected="false" data-market-tab="crypto">Crypto</button>
+            </div>
+
+            <table class="market-quotes-table">
+              <tbody id="market-quotes-body"></tbody>
+            </table>
+            <p class="widget-disclaimer">Giá tham khảo theo phiên thị trường gần nhất</p>
+          </div>
+
+          <!-- Widget 2: Top 4 Sàn Forex Uy Tín (IB Conversion Box) -->
+          <div class="sidebar-widget sidebar-brokers-widget">
+            <div class="widget-header">
+              <h2 class="widget-title">Top 4 Sàn Forex 2026</h2>
+              <span class="criteria-weight">9.4–9.8</span>
+            </div>
+
+            <div class="sidebar-broker-list">
+              <div class="sidebar-broker-row">
+                <div class="sb-left">
+                  <span class="sb-rank rank-1">1</span>
+                  <div class="sb-info">
+                    <span class="sb-name">GTCFX</span>
+                    <span class="sb-sub">FCA, ASIC • Vốn từ 0$</span>
+                  </div>
+                </div>
+                <a href="https://web.mygtc.app/login/register?ref=130292885" target="_blank" rel="noopener noreferrer" class="sb-cta" data-link-key="broker_gtcfx_open">Mở TK</a>
+              </div>
+
+              <div class="sidebar-broker-row">
+                <div class="sb-left">
+                  <span class="sb-rank rank-2">2</span>
+                  <div class="sb-info">
+                    <span class="sb-name">EC Markets</span>
+                    <span class="sb-sub">FCA, ASIC • ECN từ 10$</span>
+                  </div>
+                </div>
+                <a href="https://ib.ecmarkets.com/PL/2/C7YRB" target="_blank" rel="noopener noreferrer" class="sb-cta" data-link-key="broker_ecmarkets_open">Mở TK</a>
+              </div>
+
+              <div class="sidebar-broker-row">
+                <div class="sb-left">
+                  <span class="sb-rank rank-3">3</span>
+                  <div class="sb-info">
+                    <span class="sb-name">STARTRADER</span>
+                    <span class="sb-sub">ASIC • STAR Copy</span>
+                  </div>
+                </div>
+                <a href="https://www.startrader.com/vn/live-account/?affid=MjE2ODE3MDQ=&ibpRebateCode=MjE2ODE3MDRTVDEwMjA3" target="_blank" rel="noopener noreferrer" class="sb-cta" data-link-key="broker_startrader_open">Mở TK</a>
+              </div>
+
+              <div class="sidebar-broker-row">
+                <div class="sb-left">
+                  <span class="sb-rank rank-other">4</span>
+                  <div class="sb-info">
+                    <span class="sb-name">Exness</span>
+                    <span class="sb-sub">Rút 24/7 • Vốn từ 1$</span>
+                  </div>
+                </div>
+                <a href="https://one.exnessonelink.com/a/zwrldobxla" target="_blank" rel="noopener noreferrer" class="sb-cta" data-link-key="broker_exness_open">Mở TK</a>
+              </div>
+            </div>
+
+            <a href="index.html" class="sb-all-link">Xem bảng xếp hạng chi tiết →</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- FULL ARTICLE READER MODAL DIALOG -->
+  <dialog id="article-dialog" class="site-dialog article-dialog" closedby="any" aria-labelledby="article-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <h1 id="article-dialog-title" class="dialog-title">Chi tiết bài viết</h1>
+        <p id="article-dialog-meta" class="dialog-subtitle"></p>
+      </div>
+      <form method="dialog">
+        <button type="submit" value="close" class="dialog-close-btn" autofocus aria-label="Đóng bài viết">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+    <div id="article-dialog-body" class="dialog-body"></div>
+  </dialog>
+
+  <!-- CONTACT MODAL DIALOG -->
+  <dialog id="contact-dialog" class="site-dialog contact-dialog" closedby="any" aria-labelledby="contact-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <h1 id="contact-dialog-title" class="dialog-title">Liên Hệ Ban Biên Tập Thông Tin Sàn</h1>
+        <p class="dialog-subtitle">Gửi yêu cầu hỗ trợ mở tài khoản, góp ý tin tức hoặc hợp tác nội dung</p>
+      </div>
+      <form method="dialog">
+        <button type="submit" value="close" class="dialog-close-btn" autofocus aria-label="Đóng hộp thoại liên hệ">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <form id="contact-form" class="contact-form">
+        <div class="form-field">
+          <label for="contact-name">Họ và tên</label>
+          <input id="contact-name" type="text" required placeholder="Nguyễn Văn A">
+        </div>
+        <div class="form-field">
+          <label for="contact-email">Email / Telegram</label>
+          <input id="contact-email" type="text" required placeholder="email@domain.com hoặc @username">
+        </div>
+        <div class="form-field">
+          <label for="contact-message">Nội dung chi tiết</label>
+          <textarea id="contact-message" rows="3" required placeholder="Nhập câu hỏi hoặc yêu cầu của bạn..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary-cta">Gửi yêu cầu ngay</button>
+        </div>
+        <p id="contact-status" class="contact-status" role="status" hidden></p>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- AUTHORITATIVE DARK FOOTER -->
+  <footer id="footer" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-col-wide">
+          <div class="footer-brand-row">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 34 34" width="28" height="28" fill="none">
+                <rect width="34" height="34" rx="8" fill="#132D52"/>
+                <rect x="0.75" y="0.75" width="32.5" height="32.5" rx="7.25" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1.2"/>
+                <path d="M9.5 23.5V15.5M17 23.5V10M24.5 23.5V13" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M9.5 15.5 17 10l7.5 3" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="17" cy="10" r="2.2" fill="#10B981"/>
+              </svg>
+            </span>
+            <span class="footer-brand-name">Thông Tin Sàn</span>
+          </div>
+          <h3 class="footer-heading">Cảnh báo rủi ro</h3>
+          <p class="footer-disclaimer">
+            Đầu tư CFD dùng đòn bẩy sẽ có tỷ lệ rủi ro đáng kể. Hình thức đầu tư này có thể không phù hợp với tất cả mọi người. Hãy đảm bảo bạn hiểu rõ các rủi ro! *Website nhằm mục đích cung cấp thông tin, tin tức thị trường &amp; không phải lời khuyên đầu tư tài chính!
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Chuyên mục chính</h3>
+          <ul class="footer-links-list">
+            <li><a href="index.html">Bảng xếp hạng sàn Forex</a></li>
+            <li><a href="tin-tuc.html">Tin tức tài chính</a></li>
+            <li><a href="index.html#bang-so-sanh">So sánh thông số sàn</a></li>
+            <li><button type="button" class="footer-link-btn" command="show-modal" commandfor="contact-dialog" data-open-contact>Liên hệ ban biên tập</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Chứng nhận</h3>
+          <div class="dmca-wrapper">
+            <a href="index.html#footer" title="DMCA.com Protection Status">
+              <img src="assets/dmca-badge.svg" alt="DMCA.com Protection Status" width="121" height="24">
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 Thongtinsan. Bảo lưu mọi quyền.</p>
+        <ul class="footer-bottom-menu">
+          <li><a href="index.html">Forex</a></li>
+          <li><a href="tin-tuc.html">Tin tức</a></li>
+          <li><button type="button" class="footer-link-btn" command="show-modal" commandfor="contact-dialog" data-open-contact>Liên hệ</button></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="links-config.js?v=2026d"></script>
+  <script src="news-data.js?v=2026d"></script>
+  <script src="news.js?v=2026d"></script>
+</body>
+</html>
