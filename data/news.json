@@ -1,29 +1,52 @@
 {
-  "updatedAt": "2026-12-03T11:30:00+07:00",
+  "updatedAt": "2026-12-04T03:53:04.659Z",
   "articles": [
     {
       "id": "hop-dong-tuong-lai-my-giam-ap-luc-lai-suat",
-      "title": "Hợp đồng tương lai Mỹ giảm khi nhóm công nghệ chịu áp lực và lo ngại lãi suất",
-      "excerpt": "Thông Tin Sàn — Hợp đồng tương lai chỉ số chứng khoán Mỹ điều chỉnh nhẹ vào phiên Á khi nhà đầu tư thận trọng trước dữ liệu lạm phát PCE và lộ trình lãi suất của Cục Dự trữ Liên bang Mỹ (Fed) trong kỳ họp tháng 12.",
+      "title": "Cách Đọc Biểu Đồ Nến Và Xác Định Điểm Vào Lệnh An Toàn Cho Người Mới",
+      "excerpt": "Cập nhật tháng 12/2026\nĐọc biểu đồ nến giúp nhà đầu tư hiểu tâm lý cung – cầu thực tế của thị trường theo từng khung thời gian, từ đó xác định xu hướng chính và tìm vùng vào lệnh có tỷ lệ rủi ro/lợi nhuận (R:R) hợp lý thay vì giao dịch theo cảm tính.",
       "image": "assets/news-stocks.svg",
       "category": "stocks",
       "categoryLabel": "Chứng khoán",
-      "tags": ["latest", "popular", "hot", "stocks"],
+      "tags": [
+        "latest",
+        "stocks",
+        "hot",
+        "popular"
+      ],
       "author": "Ban Phân Tích Thông Tin Sàn",
       "timeAgo": "35 phút trước",
       "publishedAt": "03/12/2026 • 10:45",
       "featured": true,
       "subHero": false,
       "highlights": [
-        "Hợp đồng tương lai S&P 500 (US 500) giảm 0.42%, Nasdaq 100 chịu áp lực chốt lời ở nhóm bán dẫn.",
-        "Lợi suất trái phiếu Kho bạc Mỹ kỳ hạn 10 năm nhích lên 4.28%, tạo sức ép ngắn hạn lên định giá cổ phiếu tăng trưởng.",
-        "Giới giao dịch hiện định giá xác suất 68% Fed sẽ giữ giọng điệu thận trọng hơn trong quý I/2027."
+        "1. Biểu đồ nến Nhật thể hiện điều gì?",
+        "2. Kết hợp đa khung thời gian để tránh \"nhiễu\" tín hiệu",
+        "3. Quy trình 4 bước trước khi đặt một lệnh thực tế"
       ],
       "body": [
-        "Hợp đồng tương lai chỉ số chứng khoán Mỹ đồng loạt quay đầu giảm nhẹ trong đầu phiên giao dịch châu Á khi dòng tiền tổ chức tạm thời đứng ngoài quan sát trước loạt báo cáo kinh tế vĩ mô quan trọng cuối tuần.",
-        "Cụ thể, hợp đồng tương lai US 500 lùi về quanh mốc 5,984 điểm, trong khi nhóm cổ phiếu công nghệ vốn hóa lớn ghi nhận hoạt động cơ cấu danh mục cuối năm. Áp lực điều chỉnh diễn ra sau chuỗi tăng điểm kéo dài giúp chỉ số Dow Jones liên tục thiết lập đỉnh lịch sử mới.",
-        "Các chuyên gia phân tích nhận định thị trường đang chuyển trọng tâm sang biên bản cuộc họp chính sách tiền tệ sắp tới của Fed. Bất kỳ tín hiệu nào cho thấy lạm phát dịch vụ hạ nhiệt chậm hơn kỳ vọng đều có thể kích hoạt biến động mạnh trên đồng USD, chỉ số US 500 và giá vàng XAU/USD.",
-        "Đối với nhà đầu tư giao dịch CFD chỉ số chứng khoán Mỹ và ngoại hối, giai đoạn trước giờ công bố dữ liệu vĩ mô thường đi kèm mức biến động cao — cần ưu tiên các sàn có độ sâu thanh khoản tốt, khớp lệnh ổn định và quản trị tỷ lệ ký quỹ an toàn."
+        "Cách Đọc Biểu Đồ Nến Và Xác Định Điểm Vào Lệnh An Toàn Cho Người Mới",
+        "*Cập nhật tháng 12/2026*",
+        "**Đọc biểu đồ nến giúp nhà đầu tư hiểu tâm lý cung – cầu thực tế của thị trường theo từng khung thời gian, từ đó xác định xu hướng chính và tìm vùng vào lệnh có tỷ lệ rủi ro/lợi nhuận (R:R) hợp lý thay vì giao dịch theo cảm tính.**",
+        "Rất nhiều người mới tham gia thị trường giao dịch tài chính thường bị cuốn theo biến động giá ngắn hạn và vào lệnh vội vàng khi thấy cây nến tăng hoặc giảm mạnh. Hệ quả là dễ mua ngay đỉnh hoặc bán ngay đáy nhịp hồi. Việc nắm vững cách đọc cấu trúc nến và kết hợp đa khung thời gian sẽ giúp bạn có góc nhìn bình tĩnh và có cơ sở hơn trước mỗi quyết định.",
+        "---",
+        "## 1. Biểu đồ nến Nhật thể hiện điều gì?",
+        "Mỗi cây nến trên biểu đồ ghi lại 4 mức giá quan trọng trong một khoảng thời gian nhất định (ví dụ: M5 là 5 phút, H1 là 1 giờ, D1 là 1 ngày):",
+        "* **Giá mở cửa (Open):** Mức giá khớp lệnh đầu tiên khi cây nến bắt đầu hình thành.\n* **Giá đóng cửa (Close):** Mức giá cuối cùng khi cây nến kết thúc chu kỳ.\n* **Giá cao nhất (High) & Giá thấp nhất (Low):** Thể hiện qua phần râu nến (bóng nến), cho biết biên độ dao động mạnh nhất mà phe mua hoặc phe bán từng đẩy giá tới trong phiên đó.",
+        "> **Lưu ý quan trọng:** Một cây nến xanh (tăng) hay đỏ (giảm) đứng riêng lẻ chưa đủ để khẳng định đảo chiều. Ý nghĩa thực sự của cây nến nằm ở **vị trí xuất hiện của nó** (gần vùng hỗ trợ/kháng cự, vùng mất cân bằng giá hay đỉnh/đáy trước đó) và **bối cảnh xu hướng** hiện tại.",
+        "---",
+        "## 2. Kết hợp đa khung thời gian để tránh \"nhiễu\" tín hiệu",
+        "Một sai lầm phổ biến là chỉ nhìn vào khung thời gian nhỏ (như M1 hoặc M5) rồi kết luận xu hướng lớn. Khung thời gian càng nhỏ thì nhiễu giá càng nhiều; khung thời gian càng lớn thì cấu trúc xu hướng càng rõ ràng và đáng tin cậy hơn.",
+        "Bạn có thể áp dụng nguyên tắc 2 bước đơn giản:",
+        "1. **Xác định xu hướng & vùng quan trọng ở khung lớn (ví dụ H1 hoặc H4):** Nhìn xem giá đang tạo đỉnh cao hơn – đáy cao hơn (xu hướng tăng), đỉnh thấp hơn – đáy thấp hơn (xu hướng giảm), hay đang đi ngang (sideway). Đồng thời đánh dấu các vùng giá quan trọng mà giá từng phản ứng mạnh.\n2. **Tìm điểm vào lệnh & quản trị rủi ro ở khung nhỏ (ví dụ M5 hoặc M15):** Khi giá quay về vùng quan trọng đã xác định ở khung lớn, hãy quan sát phản ứng của nến ở khung nhỏ để tìm điểm vào lệnh gọn gàng, đặt điểm dừng lỗ (Stop Loss) rõ ràng và tính toán mục tiêu chốt lời (Take Profit) phù hợp.",
+        "---",
+        "## 3. Quy trình 4 bước trước khi đặt một lệnh thực tế",
+        "Trước khi mở bất kỳ vị thế nào, hãy tự kiểm tra qua 4 bước sau để giữ kỷ luật giao dịch:",
+        "* **Bước 1 – Kiểm tra lịch tin tức & biến động:** Tránh vào lệnh ngay sát thời điểm công bố các dữ liệu kinh tế quan trọng nếu bạn chưa quen xử lý trượt giá và giãn spread.\n* **Bước 2 – Xác định kịch bản rõ ràng:** Viết ra (hoặc nhẩm rõ) điều kiện nào xác nhận kịch bản của bạn đúng, và mức giá nào cho thấy nhận định đã sai.\n* **Bước 3 – Tính khối lượng theo mức rủi ro:** Chỉ rủi ro một tỷ lệ nhỏ trên tổng vốn cho mỗi lệnh (thường nhiều trader chọn mức khoảng 1%–2% tài khoản) để tránh tâm lý \"gồng lỗ\" khi thị trường đi ngược hướng.\n* **Bước 4 – Thực hành trên tài khoản Demo trước:** Làm quen với tốc độ khớp lệnh, cách đặt Stop Loss/Take Profit và giao diện nền tảng trên tài khoản Demo cho đến khi thao tác thành thạo.",
+        "## 4. Những lỗi phổ biến khiến người mới dễ thua lỗ",
+        "Ngay cả khi hiểu cách đọc biểu đồ, người mới vẫn dễ gặp khó khăn nếu mắc các lỗi sau:",
+        "* **Vào lệnh đuổi theo nến dài:** Thấy nến chạy mạnh liền nhảy vào mua/bán ngay khi giá đã đi xa vùng hợp lý, dẫn đến điểm dừng lỗ bị đặt quá xa hoặc dễ bị quét ngược.\n* **Không đặt dừng lỗ hoặc dời dừng lỗ liên tục:** Hy vọng giá sẽ quay đầu mà không giới hạn mức thua lỗ tối đa ngay từ đầu.\n* **Giao dịch quá nhiều lệnh trong ngày:** Cố gắng tìm cơ hội liên tục khi thị trường không có cấu trúc rõ ràng, dẫn đến mệt mỏi và mất kiểm soát tâm lý.",
+        "*Lưu ý minh bạch & cảnh báo rủi ro: Một số liên kết trên bài viết có thể là liên kết giới thiệu đối tác. Giao dịch các sản phẩm tài chính có sử dụng đòn bẩy tiềm ẩn mức độ rủi ro cao và có thể không phù hợp với tất cả nhà đầu tư. Nội dung bài viết chỉ mang tính chất chia sẻ kiến thức và tham khảo, không phải lời khuyên đầu tư tài chính."
       ]
     },
     {
@@ -33,7 +56,12 @@
       "image": "assets/news-gold.svg",
       "category": "commodities",
       "categoryLabel": "Hàng hoá",
-      "tags": ["latest", "popular", "hot", "commodities"],
+      "tags": [
+        "latest",
+        "popular",
+        "hot",
+        "commodities"
+      ],
       "author": "Ban Phân Tích Thông Tin Sàn",
       "timeAgo": "1 giờ trước",
       "publishedAt": "03/12/2026 • 10:15",
@@ -58,7 +86,11 @@
       "image": "assets/news-forex.svg",
       "category": "forex",
       "categoryLabel": "Tiền tệ",
-      "tags": ["latest", "popular", "forex"],
+      "tags": [
+        "latest",
+        "popular",
+        "forex"
+      ],
       "author": "Ban Phân Tích Thông Tin Sàn",
       "timeAgo": "2 giờ trước",
       "publishedAt": "03/12/2026 • 09:20",
@@ -83,7 +115,11 @@
       "image": "assets/news-oil.svg",
       "category": "commodities",
       "categoryLabel": "Hàng hoá",
-      "tags": ["latest", "hot", "commodities"],
+      "tags": [
+        "latest",
+        "hot",
+        "commodities"
+      ],
       "author": "Ban Phân Tích Thông Tin Sàn",
       "timeAgo": "3 giờ trước",
       "publishedAt": "03/12/2026 • 08:30",
@@ -107,7 +143,11 @@
       "image": "assets/news-macro.svg",
       "category": "macro",
       "categoryLabel": "Kinh tế",
-      "tags": ["latest", "popular", "macro"],
+      "tags": [
+        "latest",
+        "popular",
+        "macro"
+      ],
       "author": "Ban Phân Tích Thông Tin Sàn",
       "timeAgo": "4 giờ trước",
       "publishedAt": "03/12/2026 • 07:15",
@@ -131,7 +171,12 @@
       "image": "assets/news-crypto.svg",
       "category": "crypto",
       "categoryLabel": "Crypto",
-      "tags": ["latest", "hot", "popular", "crypto"],
+      "tags": [
+        "latest",
+        "hot",
+        "popular",
+        "crypto"
+      ],
       "author": "Ban Phân Tích Thông Tin Sàn",
       "timeAgo": "5 giờ trước",
       "publishedAt": "03/12/2026 • 06:20",
@@ -155,7 +200,11 @@
       "image": "assets/news-oil.svg",
       "category": "forex",
       "categoryLabel": "Tiền tệ",
-      "tags": ["latest", "forex", "macro"],
+      "tags": [
+        "latest",
+        "forex",
+        "macro"
+      ],
       "author": "Ban Phân Tích Thông Tin Sàn",
       "timeAgo": "6 giờ trước",
       "publishedAt": "03/12/2026 • 05:10",
@@ -179,7 +228,11 @@
       "image": "assets/news-stocks.svg",
       "category": "stocks",
       "categoryLabel": "Chứng khoán",
-      "tags": ["latest", "stocks", "macro"],
+      "tags": [
+        "latest",
+        "stocks",
+        "macro"
+      ],
       "author": "Ban Phân Tích Thông Tin Sàn",
       "timeAgo": "7 giờ trước",
       "publishedAt": "03/12/2026 • 04:00",
