@@ -1,49 +1,23 @@
 {
-  "updatedAt": "2026-12-04T04:09:42.484Z",
+  "updatedAt": "2026-12-04T06:58:39.715Z",
   "articles": [
     {
-      "id": "dsfsdfsdfsdf",
-      "title": "dsfsdfsdfsdf",
-      "excerpt": "sdfsdfs",
-      "image": "assets/uploads/gemini-generated-image-syrmupsyrmupsyrm-96736.jpg",
+      "id": "hop-dong-tuong-lai-my-giam-ap-luc-lai-suat",
+      "title": "Cách Đọc Biểu Đồ Nến Và Xác Định Điểm Vào Lệnh An Toàn Cho Người Mới",
+      "excerpt": "Cập nhật tháng 12/2026\nĐọc biểu đồ nến giúp nhà đầu tư hiểu tâm lý cung – cầu thực tế của thị trường theo từng khung thời gian, từ đó xác định xu hướng chính và tìm vùng vào lệnh có tỷ lệ rủi ro/lợi nhuận (R:R) hợp lý thay vì giao dịch theo cảm tính.",
+      "image": "assets/uploads/cach-doc-bieu-do-nen-va-xac-dinh-diem-vao-lenh-an-toan-cho-nguoi-moi-74109.jpg",
       "category": "forex",
       "categoryLabel": "Tiền tệ",
       "tags": [
         "latest",
         "forex",
-        "hot"
-      ],
-      "author": "Ban Phân Tích Thông Tin Sàn",
-      "timeAgo": "Vừa đăng",
-      "publishedAt": "04/12/2026 • 10:58",
-      "featured": true,
-      "subHero": true,
-      "highlights": [
-        "dsfsdfs",
-        "dsfsdf",
-        "sdfsdf"
-      ],
-      "body": [
-        "dsfksbdfkdfb"
-      ]
-    },
-    {
-      "id": "hop-dong-tuong-lai-my-giam-ap-luc-lai-suat",
-      "title": "Cách Đọc Biểu Đồ Nến Và Xác Định Điểm Vào Lệnh An Toàn Cho Người Mới",
-      "excerpt": "Cập nhật tháng 12/2026\nĐọc biểu đồ nến giúp nhà đầu tư hiểu tâm lý cung – cầu thực tế của thị trường theo từng khung thời gian, từ đó xác định xu hướng chính và tìm vùng vào lệnh có tỷ lệ rủi ro/lợi nhuận (R:R) hợp lý thay vì giao dịch theo cảm tính.",
-      "image": "assets/news-stocks.svg",
-      "category": "stocks",
-      "categoryLabel": "Chứng khoán",
-      "tags": [
-        "latest",
-        "stocks",
         "hot",
         "popular"
       ],
       "author": "Ban Phân Tích Thông Tin Sàn",
       "timeAgo": "35 phút trước",
       "publishedAt": "03/12/2026 • 10:45",
-      "featured": false,
+      "featured": true,
       "subHero": false,
       "highlights": [
         "1. Biểu đồ nến Nhật thể hiện điều gì?",
