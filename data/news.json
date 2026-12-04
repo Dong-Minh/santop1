@@ -1,6 +1,32 @@
 {
-  "updatedAt": "2026-12-04T03:54:25.795Z",
+  "updatedAt": "2026-12-04T03:58:36.073Z",
   "articles": [
+    {
+      "id": "dsfsdfsdfsdf",
+      "title": "dsfsdfsdfsdf",
+      "excerpt": "sdfsdfs",
+      "image": "assets/uploads/gemini-generated-image-syrmupsyrmupsyrm-96736.jpg",
+      "category": "forex",
+      "categoryLabel": "Tiền tệ",
+      "tags": [
+        "latest",
+        "forex",
+        "hot"
+      ],
+      "author": "Ban Phân Tích Thông Tin Sàn",
+      "timeAgo": "Vừa đăng",
+      "publishedAt": "04/12/2026 • 10:58",
+      "featured": true,
+      "subHero": true,
+      "highlights": [
+        "dsfsdfs",
+        "dsfsdf",
+        "sdfsdf"
+      ],
+      "body": [
+        "dsfksbdfkdfb"
+      ]
+    },
     {
       "id": "hop-dong-tuong-lai-my-giam-ap-luc-lai-suat",
       "title": "Cách Đọc Biểu Đồ Nến Và Xác Định Điểm Vào Lệnh An Toàn Cho Người Mới",
@@ -17,7 +43,7 @@
       "author": "Ban Phân Tích Thông Tin Sàn",
       "timeAgo": "35 phút trước",
       "publishedAt": "03/12/2026 • 10:45",
-      "featured": true,
+      "featured": false,
       "subHero": false,
       "highlights": [
         "1. Biểu đồ nến Nhật thể hiện điều gì?",
