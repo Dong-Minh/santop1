@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="admin.css?v=2026a">
+  <link rel="stylesheet" href="admin.css?v=2026b">
 </head>
 <body>
   <!-- TOP ADMIN BAR -->
@@ -239,11 +239,18 @@
           </div>
 
           <div class="md-toolbar" role="toolbar" aria-label="Công cụ định dạng văn bản">
-            <button type="button" data-md="bold" title="In đậm"><strong>B</strong> In đậm</button>
-            <button type="button" data-md="italic" title="In nghiêng"><em>I</em> In nghiêng</button>
-            <button type="button" data-md="heading" title="Tiêu đề mục nhỏ">H2 Tiêu đề phụ</button>
-            <button type="button" data-md="list" title="Danh sách gạch đầu dòng">• Gạch đầu dòng</button>
+            <button type="button" data-md="bold" title="In đậm"><strong>B</strong> Đậm</button>
+            <button type="button" data-md="italic" title="In nghiêng"><em>I</em> Nghiêng</button>
+            <button type="button" data-md="heading" title="Tiêu đề mục H2">H2</button>
+            <button type="button" data-md="heading3" title="Tiêu đề mục H3">H3</button>
+            <button type="button" data-md="list" title="Danh sách gạch đầu dòng">• Danh sách</button>
             <button type="button" data-md="quote" title="Trích dẫn nổi bật">❝ Trích dẫn</button>
+            <button type="button" data-md="link" title="Chèn liên kết">🔗 Link</button>
+            <button type="button" data-md="divider" title="Đường kẻ phân tách">— Kẻ ngang</button>
+            <label class="btn-md-photo" for="f-inline-image-file" title="Chèn ảnh minh họa ngay vị trí con trỏ">
+              🖼 Chèn ảnh
+              <input id="f-inline-image-file" type="file" accept="image/*" hidden>
+            </label>
             <span id="word-counter" class="word-counter">0 từ</span>
           </div>
 
@@ -298,8 +305,9 @@
     </form>
   </dialog>
 
-  <script src="../links-config.js?v=2026d"></script>
-  <script src="../news-data.js?v=2026d"></script>
-  <script src="admin.js?v=2026a"></script>
+  <script src="../links-config.js?v=2026e"></script>
+  <script src="../news-data.js?v=2026e"></script>
+  <script src="../markdown.js?v=2026e"></script>
+  <script src="admin.js?v=2026b"></script>
 </body>
 </html>

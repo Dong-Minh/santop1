@@ -18,37 +18,8 @@
       .replace(/'/g, "&#39;");
   }
 
-  // Safe lightweight Markdown renderer for staff-written articles (**bold**, *italic*, ## Heading, - list, > quote)
-  function renderArticleBody(bodyData) {
-    const blocks = Array.isArray(bodyData)
-      ? bodyData
-      : String(bodyData || "")
-          .split(/\n{2,}/)
-          .map((b) => b.trim())
-          .filter(Boolean);
-
-    const inlineFormat = (text) =>
-      escapeHtml(text)
-        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-        .replace(/\*(.+?)\*/g, "<em>$1</em>");
-
-    return blocks
-      .map((block) => {
-        if (block.startsWith("## ")) {
-          return `<h3 class="article-subheading">${inlineFormat(block.slice(3))}</h3>`;
-        }
-        if (block.startsWith("> ")) {
-          return `<blockquote class="article-quote">${inlineFormat(block.slice(2))}</blockquote>`;
-        }
-        const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
-        if (lines.length && lines.every((l) => l.startsWith("- ") || l.startsWith("• "))) {
-          return `<ul class="article-body-list">${lines
-            .map((l) => `<li>${inlineFormat(l.replace(/^[-•]\s+/, ""))}</li>`)
-            .join("")}</ul>`;
-        }
-        return `<p>${inlineFormat(block).replace(/\n/g, "<br>")}</p>`;
-      })
-      .join("");
+  function articleHref(article) {
+    return `bai-viet/${encodeURIComponent(article.id)}.html`;
   }
 
   function resolveLink(key, fallback) {
@@ -75,12 +46,6 @@
     document.querySelectorAll("dialog.site-dialog").forEach((dialog) => {
       dialog.addEventListener("close", () => {
         dialog.returnValue = "";
-        // Clean ?bai= from URL when closing article modal
-        if (dialog.id === "article-dialog" && window.location.search.includes("bai=")) {
-          const url = new URL(window.location.href);
-          url.searchParams.delete("bai");
-          window.history.replaceState({}, "", url.pathname + url.search);
-        }
       });
 
       if (!("closedBy" in HTMLDialogElement.prototype)) {
@@ -99,64 +64,27 @@
     });
   }
 
-  // Open full article reader modal (also updates shareable ?bai=id URL)
-  function openArticle(articleId) {
-    const article = articles.find((a) => a.id === articleId);
-    const dialog = document.getElementById("article-dialog");
-    const titleEl = document.getElementById("article-dialog-title");
-    const metaEl = document.getElementById("article-dialog-meta");
-    const bodyEl = document.getElementById("article-dialog-body");
-    if (!article || !dialog || !bodyEl) return;
-
-    titleEl.textContent = article.title;
-    metaEl.textContent = `${article.categoryLabel} • ${article.author} • ${article.publishedAt}${article.timeAgo ? ` (${article.timeAgo})` : ""}`;
-
-    const highlights = (article.highlights || []).filter((h) => String(h).trim());
-    const highlightsHtml = highlights.length
-      ? `<div class="article-highlights">
-          <h3>Điểm chính đáng chú ý</h3>
-          <ul>${highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul>
-        </div>`
-      : "";
-
-    const bodyHtml = renderArticleBody(article.body);
-
-    const gtcUrl = resolveLink("broker_gtcfx_open", "https://web.mygtc.app/login/register?ref=130292885");
-    const ecUrl = resolveLink("broker_ecmarkets_open", "https://ib.ecmarkets.com/PL/2/C7YRB");
-    const starUrl = resolveLink(
-      "broker_startrader_open",
-      "https://www.startrader.com/vn/live-account/?affid=MjE2ODE3MDQ=&ibpRebateCode=MjE2ODE3MDRTVDEwMjA3"
-    );
-    const exnessUrl = resolveLink("broker_exness_open", "https://one.exnessonelink.com/a/zwrldobxla");
-
-    bodyEl.innerHTML = `
-      <div class="article-cover-wrap">
-        <img src="${escapeHtml(article.image || "assets/news-stocks.svg")}" alt="${escapeHtml(article.title)}">
-      </div>
-      ${highlightsHtml}
-      <div class="article-content">${bodyHtml}</div>
-      <div class="article-ib-banner">
-        <h4>Giao dịch Forex, Vàng &amp; Chỉ số trên Top 4 sàn uy tín 2026</h4>
-        <p>Spread ECN từ 0.0 pip • Giấy phép cấp 1 (FCA, ASIC, CySEC) • Hỗ trợ mở tài khoản nhanh chóng</p>
-        <div class="article-ib-btns">
-          <a href="${gtcUrl}" target="_blank" rel="noopener noreferrer" class="article-ib-btn">#1 GTCFX →</a>
-          <a href="${ecUrl}" target="_blank" rel="noopener noreferrer" class="article-ib-btn">#2 EC Markets →</a>
-          <a href="${starUrl}" target="_blank" rel="noopener noreferrer" class="article-ib-btn">#3 STARTRADER →</a>
-          <a href="${exnessUrl}" target="_blank" rel="noopener noreferrer" class="article-ib-btn">#4 Exness →</a>
-        </div>
-      </div>
-    `;
-
+  function setupCommunityStrip() {
+    const strip = document.querySelector("[data-community-strip]");
+    if (!strip) return;
     try {
-      const url = new URL(window.location.href);
-      url.searchParams.set("bai", article.id);
-      window.history.replaceState({}, "", url.pathname + url.search);
+      if (sessionStorage.getItem("santop1_strip_closed") === "1") {
+        strip.hidden = true;
+      }
     } catch (_) {}
 
-    if (!dialog.open) dialog.showModal();
+    const closeBtn = strip.querySelector("[data-close-strip]");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        strip.hidden = true;
+        try {
+          sessionStorage.setItem("santop1_strip_closed", "1");
+        } catch (_) {}
+      });
+    }
   }
 
-  // Render Featured Hero + 4 Sub-Hero cards
+  // Render Featured Hero + 4 Sub-Hero cards as real SEO-crawlable <a> links
   function renderHeroSection() {
     const featuredMount = document.getElementById("featured-story-mount");
     const subHeroMount = document.getElementById("subhero-grid-mount");
@@ -165,40 +93,44 @@
     const featured = articles.find((a) => a.featured) || articles[0];
     let subHeroes = articles.filter((a) => a.id !== featured.id && a.subHero).slice(0, 4);
     if (subHeroes.length < 4) {
-      const extras = articles.filter((a) => a.id !== featured.id && !subHeroes.includes(a)).slice(0, 4 - subHeroes.length);
+      const extras = articles
+        .filter((a) => a.id !== featured.id && !subHeroes.includes(a))
+        .slice(0, 4 - subHeroes.length);
       subHeroes = subHeroes.concat(extras);
     }
 
+    const cleanExcerpt = String(featured.excerpt || "").replace(/\s+/g, " ").trim();
+
     featuredMount.innerHTML = `
-      <article class="featured-story-card" tabindex="0" role="button" data-open-article="${escapeHtml(featured.id)}">
+      <a class="featured-story-card" href="${articleHref(featured)}">
         <div class="featured-thumb-wrap">
           <img src="${escapeHtml(featured.image || "assets/news-stocks.svg")}" alt="${escapeHtml(featured.title)}">
         </div>
         <div>
           <span class="story-cat-badge">${escapeHtml(featured.categoryLabel)}</span>
           <h2 class="featured-story-title">${escapeHtml(featured.title)}</h2>
-          <p class="featured-story-excerpt">${escapeHtml(featured.excerpt)}</p>
+          <p class="featured-story-excerpt">${escapeHtml(cleanExcerpt)}</p>
           <div class="story-meta">
             <strong>${escapeHtml(featured.author)}</strong>
             <span>•</span>
             <span>${escapeHtml(featured.timeAgo || featured.publishedAt)}</span>
           </div>
         </div>
-      </article>
+      </a>
     `;
 
     subHeroMount.innerHTML = subHeroes
       .map(
         (item) => `
-      <article class="subhero-card" tabindex="0" role="button" data-open-article="${escapeHtml(item.id)}">
+      <a class="subhero-card" href="${articleHref(item)}">
         <div class="subhero-thumb">
-          <img src="${escapeHtml(item.image || "assets/news-stocks.svg")}" alt="${escapeHtml(item.title)}">
+          <img src="${escapeHtml(item.image || "assets/news-stocks.svg")}" alt="${escapeHtml(item.title)}" loading="lazy">
         </div>
         <div class="subhero-body">
           <h3 class="subhero-title">${escapeHtml(item.title)}</h3>
           <span class="subhero-time">${escapeHtml(item.categoryLabel)} • ${escapeHtml(item.timeAgo || item.publishedAt)}</span>
         </div>
-      </article>`
+      </a>`
       )
       .join("");
   }
@@ -213,7 +145,8 @@
 
     const q = searchQuery.trim().toLowerCase();
     const filtered = articles.filter((item) => {
-      const matchCat = activeCategory === "latest" || (item.tags || []).includes(activeCategory) || item.category === activeCategory;
+      const matchCat =
+        activeCategory === "latest" || (item.tags || []).includes(activeCategory) || item.category === activeCategory;
       const blob = `${item.title} ${item.excerpt} ${item.categoryLabel}`.toLowerCase();
       const matchSearch = !q || blob.includes(q);
       return matchCat && matchSearch;
@@ -225,15 +158,16 @@
     }
 
     mount.innerHTML = filtered
-      .map(
-        (item) => `
-      <article class="news-feed-item" tabindex="0" role="button" data-open-article="${escapeHtml(item.id)}">
+      .map((item) => {
+        const cleanExcerpt = String(item.excerpt || "").replace(/\s+/g, " ").trim();
+        return `
+      <a class="news-feed-item" href="${articleHref(item)}">
         <div class="news-feed-thumb">
-          <img src="${escapeHtml(item.image || "assets/news-stocks.svg")}" alt="${escapeHtml(item.title)}">
+          <img src="${escapeHtml(item.image || "assets/news-stocks.svg")}" alt="${escapeHtml(item.title)}" loading="lazy">
         </div>
         <div>
           <h3 class="news-feed-title">${escapeHtml(item.title)}</h3>
-          <p class="news-feed-excerpt">${escapeHtml(item.excerpt)}</p>
+          <p class="news-feed-excerpt">${escapeHtml(cleanExcerpt)}</p>
           <div class="story-meta">
             <strong>${escapeHtml(item.author)}</strong>
             <span>•</span>
@@ -242,8 +176,8 @@
             <span>${escapeHtml(item.categoryLabel)}</span>
           </div>
         </div>
-      </article>`
-      )
+      </a>`;
+      })
       .join("");
   }
 
@@ -295,33 +229,27 @@
       // Offline file:// fallback already populated from window.NEWS_ARTICLES
     }
 
-    renderHeroSection();
-    renderNewsFeed();
-
-    // Auto-open article if shared via ?bai=<id>
+    // Legacy ?bai=<id> redirect to full SEO standalone page
     const params = new URLSearchParams(window.location.search);
     const sharedId = params.get("bai");
     if (sharedId && articles.some((a) => a.id === sharedId)) {
-      openArticle(sharedId);
+      window.location.replace(`bai-viet/${encodeURIComponent(sharedId)}.html`);
+      return;
+    }
+
+    renderHeroSection();
+
+    // Respect hash category filter (e.g. tin-tuc.html#crypto)
+    const hashCat = (window.location.hash || "").replace(/^#/, "").trim();
+    const validCats = ["latest", "popular", "hot", "forex", "commodities", "stocks", "macro", "crypto"];
+    if (hashCat && validCats.includes(hashCat)) {
+      setCategory(hashCat, hashCat !== "latest");
+    } else {
+      renderNewsFeed();
     }
   }
 
   function initInteractions() {
-    document.addEventListener("click", (event) => {
-      const card = event.target.closest("[data-open-article]");
-      if (card) openArticle(card.dataset.openArticle);
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        const card = event.target.closest("[data-open-article]");
-        if (card) {
-          event.preventDefault();
-          openArticle(card.dataset.openArticle);
-        }
-      }
-    });
-
     document.querySelectorAll("[data-news-cat]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const fromSubnav = btn.classList.contains("subnav-chip");
@@ -362,7 +290,9 @@
         event.preventDefault();
         const drawer = form.closest("[popover]");
         if (drawer && typeof drawer.hidePopover === "function") {
-          try { drawer.hidePopover(); } catch (_) {}
+          try {
+            drawer.hidePopover();
+          } catch (_) {}
         }
         const feedSection = document.getElementById("tat-ca-tin-tuc");
         if (feedSection) feedSection.scrollIntoView({ behavior: "smooth" });
@@ -373,7 +303,9 @@
     document.querySelectorAll("[data-close-drawer]").forEach((el) => {
       el.addEventListener("click", () => {
         if (mobileDrawer && typeof mobileDrawer.hidePopover === "function") {
-          try { mobileDrawer.hidePopover(); } catch (_) {}
+          try {
+            mobileDrawer.hidePopover();
+          } catch (_) {}
         }
       });
     });
@@ -407,6 +339,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     applyConfiguredLinks();
     setupDialogs();
+    setupCommunityStrip();
     renderMarketQuotes("forex");
     initInteractions();
     loadLatestArticles();

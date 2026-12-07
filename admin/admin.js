@@ -15,6 +15,7 @@
   let articles = [];
   let selectedId = null;
   let pendingImageUpload = null; // { filename, base64, dataUrl }
+  const pendingInlineUploads = new Map(); // "assets/uploads/name.jpg" -> { filename, base64, dataUrl }
   let ghConfig = loadGhConfig();
 
   // DOM refs
@@ -34,6 +35,7 @@
   const fHot = document.getElementById("f-hot");
   const fPopular = document.getElementById("f-popular");
   const fImageFile = document.getElementById("f-image-file");
+  const fInlineImageFile = document.getElementById("f-inline-image-file");
   const fImageUrl = document.getElementById("f-image-url");
   const coverPreviewImg = document.getElementById("cover-preview-img");
   const uploadNote = document.getElementById("upload-file-note");
@@ -55,7 +57,7 @@
     clearTimeout(showToast._t);
     showToast._t = setTimeout(() => {
       toastEl.hidden = true;
-    }, 4200);
+    }, 4500);
   }
 
   function escapeHtml(str) {
@@ -116,7 +118,6 @@
     }
   }
 
-  // GitHub Contents API helper
   async function ghRequest(path, options = {}) {
     const url = `https://api.github.com/repos/${ghConfig.repo}/contents/${path}`;
     const res = await fetch(url, {
@@ -136,7 +137,6 @@
   }
 
   async function loadInitialArticles() {
-    // 1. If connected to GitHub, fetch freshest data/news.json from repo
     if (ghConfig && ghConfig.repo && ghConfig.token) {
       try {
         const file = await ghRequest(`data/news.json?ref=${encodeURIComponent(ghConfig.branch || "main")}`);
@@ -151,7 +151,6 @@
       }
     }
 
-    // 2. Try live site ../data/news.json
     try {
       const res = await fetch(`../data/news.json?t=${Date.now()}`, { cache: "no-store" });
       if (res.ok) {
@@ -162,16 +161,16 @@
       }
     } catch (_) {}
 
-    // 3. Local draft backup override if present & newer
-    try {
-      const saved = localStorage.getItem(STORAGE_DRAFT_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length) articles = parsed;
-      }
-    } catch (_) {}
+    if (!articles.length) {
+      try {
+        const saved = localStorage.getItem(STORAGE_DRAFT_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length) articles = parsed;
+        }
+      } catch (_) {}
+    }
 
-    // 4. Fallback to window.NEWS_ARTICLES
     if (!articles.length && Array.isArray(window.NEWS_ARTICLES)) {
       articles = JSON.parse(JSON.stringify(window.NEWS_ARTICLES));
     }
@@ -185,6 +184,7 @@
 
   function resolvePreviewImgSrc(imgPath) {
     if (!imgPath) return "../assets/news-gold.svg";
+    if (pendingInlineUploads.has(imgPath)) return pendingInlineUploads.get(imgPath).dataUrl;
     if (imgPath.startsWith("http") || imgPath.startsWith("data:") || imgPath.startsWith("../")) return imgPath;
     return `../${imgPath}`;
   }
@@ -216,6 +216,20 @@
       </div>`
       )
       .join("");
+  }
+
+  function switchTab(mode) {
+    document.querySelectorAll("[data-editor-tab]").forEach((t) => {
+      const active = t.dataset.editorTab === mode;
+      t.classList.toggle("is-active", active);
+      t.setAttribute("aria-selected", String(active));
+    });
+    editorForm.hidden = mode !== "write";
+    previewPane.hidden = mode !== "preview";
+    if (mode === "preview") {
+      renderPreview();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
 
   function fillForm(article) {
@@ -260,6 +274,7 @@
 
     updateCounters();
     renderArticleList();
+    switchTab("write");
   }
 
   function updateCounters() {
@@ -335,8 +350,8 @@
     return item;
   }
 
-  // Client-side image compression (< 1200px JPEG) for fast web loading
-  function handleImageUpload(file) {
+  // Reusable client-side JPEG compression (< 1200px)
+  function compressImageFile(file, prefixText, callback) {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
@@ -352,19 +367,60 @@
 
         const dataUrl = canvas.toDataURL("image/jpeg", 0.84);
         const base64 = dataUrl.split(",")[1];
-        const safeName = `${slugify(fTitle.value || file.name.replace(/\.[^.]+$/, ""))}-${Date.now().toString().slice(-5)}.jpg`;
-
-        pendingImageUpload = { filename: safeName, base64, dataUrl };
-        coverPreviewImg.src = dataUrl;
-        fImageUrl.value = `assets/uploads/${safeName}`;
-        uploadNote.textContent = `Đã chọn ảnh nén (${canvas.width}×${canvas.height}px) — sẽ tự tải lên khi Xuất bản.`;
+        const safeName = `${slugify(prefixText || file.name.replace(/\.[^.]+$/, ""))}-${Date.now().toString().slice(-5)}.jpg`;
+        callback({ filename: safeName, base64, dataUrl, width: canvas.width, height: canvas.height });
       };
       img.src = reader.result;
     };
     reader.readAsDataURL(file);
   }
 
-  // Publish to GitHub (auto-triggers Netlify deploy in ~15 seconds)
+  function handleCoverImageUpload(file) {
+    compressImageFile(file, fTitle.value || file?.name, (result) => {
+      pendingImageUpload = result;
+      coverPreviewImg.src = result.dataUrl;
+      fImageUrl.value = `assets/uploads/${result.filename}`;
+      uploadNote.textContent = `Đã chọn ảnh bìa (${result.width}×${result.height}px) — sẽ tự tải lên khi Xuất bản.`;
+    });
+  }
+
+  function handleInlineImageUpload(file) {
+    if (!file) return;
+    const caption = prompt("Nhập chú thích ngắn cho ảnh (có thể để trống):", "") ?? "";
+    compressImageFile(file, caption || fTitle.value || "hinh-minh-hoa", (result) => {
+      const relPath = `assets/uploads/${result.filename}`;
+      pendingInlineUploads.set(relPath, result);
+
+      const start = fBody.selectionStart ?? fBody.value.length;
+      const end = fBody.selectionEnd ?? start;
+      const snippet = `\n\n![${caption.trim() || "Hình minh họa"}](${relPath})\n\n`;
+      fBody.setRangeText(snippet, start, end, "end");
+      fBody.focus();
+      updateCounters();
+      showToast(`Đã chèn ảnh (${result.width}×${result.height}px) vào giữa bài! Bấm “Xem trước” để kiểm tra.`, "success");
+    });
+    fInlineImageFile.value = "";
+  }
+
+  async function uploadSingleFileToGitHub(repoPath, base64Content, commitMsg, branch) {
+    let sha;
+    try {
+      const existing = await ghRequest(`${repoPath}?ref=${encodeURIComponent(branch)}`);
+      sha = existing.sha;
+    } catch (_) {}
+
+    await ghRequest(repoPath, {
+      method: "PUT",
+      body: JSON.stringify({
+        message: commitMsg,
+        content: base64Content,
+        branch,
+        ...(sha ? { sha } : {}),
+      }),
+    });
+  }
+
+  // Publish cover + all inline images + data/news.json to GitHub (triggers Netlify SEO build)
   async function publishToGitHub() {
     const saved = saveCurrentArticleToState(true);
     if (!saved) return;
@@ -382,48 +438,42 @@
     try {
       const branch = ghConfig.branch || "main";
 
-      // 1. Upload pending cover image if staff selected a local file
+      // 1. Upload cover image if pending
       if (pendingImageUpload) {
-        const imgPath = `assets/uploads/${pendingImageUpload.filename}`;
-        await ghRequest(imgPath, {
-          method: "PUT",
-          body: JSON.stringify({
-            message: `CMS: Upload ảnh bìa ${pendingImageUpload.filename}`,
-            content: pendingImageUpload.base64,
-            branch,
-          }),
-        });
+        await uploadSingleFileToGitHub(
+          `assets/uploads/${pendingImageUpload.filename}`,
+          pendingImageUpload.base64,
+          `CMS: Upload ảnh bìa ${pendingImageUpload.filename}`,
+          branch
+        );
         pendingImageUpload = null;
         uploadNote.textContent = "Đã tải ảnh bìa lên kho thành công!";
       }
 
-      // 2. Get current sha of data/news.json if it exists
-      let sha;
-      try {
-        const existing = await ghRequest(`data/news.json?ref=${encodeURIComponent(branch)}`);
-        sha = existing.sha;
-      } catch (_) {}
+      // 2. Upload any inline images referenced in the current article body
+      const bodyStr = Array.isArray(saved.body) ? saved.body.join("\n") : String(saved.body || "");
+      for (const [relPath, imgObj] of pendingInlineUploads.entries()) {
+        if (bodyStr.includes(relPath)) {
+          await uploadSingleFileToGitHub(
+            relPath,
+            imgObj.base64,
+            `CMS: Upload ảnh trong bài ${imgObj.filename}`,
+            branch
+          );
+          pendingInlineUploads.delete(relPath);
+        }
+      }
 
-      const payload = JSON.stringify(
-        {
-          updatedAt: new Date().toISOString(),
-          articles,
-        },
-        null,
-        2
+      // 3. Commit updated data/news.json
+      const payload = JSON.stringify({ updatedAt: new Date().toISOString(), articles }, null, 2);
+      await uploadSingleFileToGitHub(
+        "data/news.json",
+        toUtf8Base64(payload),
+        `CMS: Cập nhật bài viết "${saved.title}"`,
+        branch
       );
 
-      await ghRequest("data/news.json", {
-        method: "PUT",
-        body: JSON.stringify({
-          message: `CMS: Cập nhật bài viết "${saved.title}"`,
-          content: toUtf8Base64(payload),
-          branch,
-          ...(sha ? { sha } : {}),
-        }),
-      });
-
-      showToast("🚀 Xuất bản thành công! Netlify đang tự cập nhật santop1.website (chờ ~15–30 giây).", "success");
+      showToast("🚀 Xuất bản thành công! Netlify đang tự tạo trang SEO & sitemap (~15–25 giây).", "success");
     } catch (err) {
       showToast(`Lỗi xuất bản GitHub: ${err.message}`, "error");
     } finally {
@@ -442,35 +492,31 @@
     a.download = "news.json";
     a.click();
     URL.revokeObjectURL(url);
-    showToast("Đã tải file news.json — chép vào thư mục data/news.json nếu bạn upload thủ công.", "success");
+    showToast("Đã tải file news.json — chép vào thư mục data/news.json nếu cần sao lưu.", "success");
   }
 
   function renderPreview() {
     const item = collectFormArticle();
-    if (!item) return;
+    if (!item) {
+      previewPane.innerHTML = `<p style="color:#b41c1c;font-weight:600;">Vui lòng nhập tiêu đề bài viết trước khi xem trước.</p>`;
+      return;
+    }
 
-    const inline = (t) =>
-      escapeHtml(t)
-        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-        .replace(/\*(.+?)\*/g, "<em>$1</em>");
-
-    const bodyHtml = item.body
-      .map((block) => {
-        if (block.startsWith("## ")) return `<h3>${inline(block.slice(3))}</h3>`;
-        if (block.startsWith("> ")) return `<blockquote>${inline(block.slice(2))}</blockquote>`;
-        const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
-        if (lines.length && lines.every((l) => l.startsWith("- ") || l.startsWith("• "))) {
-          return `<ul>${lines.map((l) => `<li>${inline(l.replace(/^[-•]\s+/, ""))}</li>`).join("")}</ul>`;
-        }
-        return `<p>${inline(block).replace(/\n/g, "<br>")}</p>`;
-      })
-      .join("");
+    const md = window.ArticleMarkdown;
+    const bodyHtml = md
+      ? md.renderMarkdown(item.body, {
+          assetPrefix: "../",
+          articleTitle: item.title,
+          imageResolver: (src) => (pendingInlineUploads.has(src) ? pendingInlineUploads.get(src).dataUrl : null),
+        })
+      : item.body.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
 
     const imgSrc = pendingImageUpload ? pendingImageUpload.dataUrl : resolvePreviewImgSrc(item.image);
+    const readMin = md ? md.estimateReadMinutes(item.body) : 3;
 
     previewPane.innerHTML = `
       <h1>${escapeHtml(item.title)}</h1>
-      <div class="preview-meta">${escapeHtml(item.categoryLabel)} • ${escapeHtml(item.author)} • ${escapeHtml(item.publishedAt)} (${escapeHtml(item.timeAgo)})</div>
+      <div class="preview-meta">${escapeHtml(item.categoryLabel)} • ${escapeHtml(item.author)} • ${escapeHtml(item.publishedAt)} (${escapeHtml(item.timeAgo)}) • ~${readMin} phút đọc</div>
       <div class="preview-cover"><img src="${imgSrc}" alt="${escapeHtml(item.title)}"></div>
       ${
         item.highlights.length
@@ -480,11 +526,10 @@
           : ""
       }
       <div class="preview-body">${bodyHtml}</div>
-      <div class="preview-ib-note">★ Khung CTA Top 4 sàn IB (GTCFX, EC Markets, STARTRADER, Exness) sẽ tự động hiển thị tại đây khi lên web.</div>
+      <div class="preview-ib-note">★ Khung Cộng đồng Telegram/Zalo + Hộp CTA Top 4 sàn IB (GTCFX, EC Markets, STARTRADER, Exness) sẽ tự động hiển thị tại đây khi lên trang bài viết.</div>
     `;
   }
 
-  // Simple Word-like formatting helper for textarea
   function applyMdFormat(action) {
     const start = fBody.selectionStart;
     const end = fBody.selectionEnd;
@@ -499,13 +544,25 @@
         insert = `*${selected || "chữ in nghiêng"}*`;
         break;
       case "heading":
-        insert = `\n\n## ${selected || "Tiêu đề mục phụ"}\n\n`;
+        insert = `\n\n## ${selected || "Tiêu đề mục H2"}\n\n`;
+        break;
+      case "heading3":
+        insert = `\n\n### ${selected || "Tiêu đề nhỏ H3"}\n\n`;
         break;
       case "list":
         insert = `\n- ${selected || "Ý chính 1"}\n- Ý chính 2\n`;
         break;
       case "quote":
         insert = `\n\n> ${selected || "Nhận định nổi bật của chuyên gia..."}\n\n`;
+        break;
+      case "link": {
+        const url = prompt("Dán đường link (URL):", "https://");
+        if (!url) return;
+        insert = `[${selected || "Xem chi tiết tại đây"}](${url.trim()})`;
+        break;
+      }
+      case "divider":
+        insert = `\n\n---\n\n`;
         break;
     }
 
@@ -515,7 +572,6 @@
   }
 
   function initEvents() {
-    // Select / Reorder articles
     listEl.addEventListener("click", (event) => {
       const upBtn = event.target.closest("[data-move-up]");
       if (upBtn) {
@@ -571,30 +627,20 @@
     document.getElementById("btn-copy-link").addEventListener("click", () => {
       const item = saveCurrentArticleToState(true);
       if (!item) return;
-      const base = window.location.origin.startsWith("http") ? window.location.origin : "https://santop1.website";
-      const shareUrl = `${base}/tin-tuc.html?bai=${encodeURIComponent(item.id)}`;
+      const base = window.location.origin.startsWith("http") && !window.location.hostname.includes("localhost")
+        ? window.location.origin
+        : "https://santop1.website";
+      const shareUrl = `${base}/bai-viet/${encodeURIComponent(item.id)}.html`;
       navigator.clipboard?.writeText(shareUrl).then(
-        () => showToast(`Đã copy link chia sẻ: ${shareUrl}`, "success"),
+        () => showToast(`Đã copy link SEO bài viết: ${shareUrl}`, "success"),
         () => showToast(`Link bài viết: ${shareUrl}`, "info")
       );
     });
 
-    // Editor / Preview tabs
     document.querySelectorAll("[data-editor-tab]").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const mode = tab.dataset.editorTab;
-        document.querySelectorAll("[data-editor-tab]").forEach((t) => {
-          const active = t === tab;
-          t.classList.toggle("is-active", active);
-          t.setAttribute("aria-selected", String(active));
-        });
-        editorForm.hidden = mode !== "write";
-        previewPane.hidden = mode !== "preview";
-        if (mode === "preview") renderPreview();
-      });
+      tab.addEventListener("click", () => switchTab(tab.dataset.editorTab));
     });
 
-    // Cover image presets & file upload
     document.querySelectorAll("[data-preset-img]").forEach((btn) => {
       btn.addEventListener("click", () => {
         pendingImageUpload = null;
@@ -609,9 +655,9 @@
       coverPreviewImg.src = resolvePreviewImgSrc(fImageUrl.value.trim());
     });
 
-    fImageFile.addEventListener("change", () => handleImageUpload(fImageFile.files?.[0]));
+    fImageFile.addEventListener("change", () => handleCoverImageUpload(fImageFile.files?.[0]));
+    fInlineImageFile?.addEventListener("change", () => handleInlineImageUpload(fInlineImageFile.files?.[0]));
 
-    // Markdown toolbar & counters
     document.querySelectorAll("[data-md]").forEach((btn) => {
       btn.addEventListener("click", () => applyMdFormat(btn.dataset.md));
     });
@@ -678,7 +724,6 @@
       showToast("Đã ngắt kết nối và xóa GitHub Token khỏi máy này.", "info");
     });
 
-    // Dialog light-dismiss fallback
     if (!("closedBy" in HTMLDialogElement.prototype)) {
       const outside = (e) => {
         const r = ghDialog.getBoundingClientRect();
