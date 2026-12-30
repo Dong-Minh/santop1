@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MARTIN NGUYEN — Tư duy Giao dịch Thực chiến | Volume &amp; Dòng tiền Thông minh</title>
+  <meta name="description" content="Kênh kết nối chính thức của Martin Nguyen — Tư duy Giao dịch Thực chiến, phân tích Volume & Dòng tiền Thông minh. Tham gia cộng đồng FX, Coin và Fanpage chính thức.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="MARTIN NGUYEN — Tư duy Giao dịch Thực chiến">
+  <meta property="og:description" content="Volume & Dòng tiền Thông minh • Kết nối Zalo Cộng đồng FX, Coin & Fanpage chính thức.">
+  <meta property="og:image" content="https://santop1.website/martin/assets/avatar-martin.jpg">
+  <meta name="theme-color" content="#070D17">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #070d17;
+      --bg-mid: #0d1829;
+      --surface: rgba(17, 29, 49, 0.78);
+      --surface-solid: #111d31;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(212, 175, 55, 0.38);
+      --gold-400: #e5c365;
+      --gold-500: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --zalo-blue: #0068ff;
+      --zalo-blue-hover: #0058db;
+      --fb-blue: #1877f2;
+      --emerald: #10b981;
+      --font-serif: "Playfair Display", Georgia, serif;
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-block-size: 100dvh;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(ellipse 80% 42% at 50% -6%, rgba(212, 175, 55, 0.16), transparent 68%),
+        radial-gradient(ellipse 70% 50% at 50% 105%, rgba(0, 104, 255, 0.11), transparent 72%),
+        linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-deep) 55%, #050911 100%);
+      -webkit-font-smoothing: antialiased;
+      padding: max(24px, env(safe-area-inset-top)) 16px max(36px, env(safe-area-inset-bottom));
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .bio-shell {
+      inline-size: 100%;
+      max-inline-size: 430px;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* TOP STATUS INDICATOR */
+    .top-live-row {
+      display: flex;
+      justify-content: center;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background-color: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #a7f3d0;
+      letter-spacing: 0.02em;
+    }
+
+    .live-dot {
+      inline-size: 7px;
+      block-size: 7px;
+      border-radius: 50%;
+      background-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.24);
+      flex-shrink: 0;
+    }
+
+    /* HERO PROFILE */
+    .profile-hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding-block: 4px 2px;
+    }
+
+    .avatar-ring {
+      position: relative;
+      inline-size: 112px;
+      block-size: 112px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(145deg, var(--gold-400), #9b7720 65%, var(--gold-400));
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 28px rgba(212, 175, 55, 0.2);
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      border: 2.5px solid var(--bg-deep);
+      background-color: var(--surface-solid);
+    }
+
+    .verified-badge {
+      position: absolute;
+      inset-inline-end: 2px;
+      inset-block-end: 2px;
+      inline-size: 26px;
+      block-size: 26px;
+      border-radius: 50%;
+      background-color: #1d9bf0;
+      border: 2.5px solid var(--bg-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .profile-name {
+      margin: 4px 0 0;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .profile-tagline {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--gold-400);
+      max-inline-size: 340px;
+      text-wrap: balance;
+    }
+
+    .trust-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-block-start: 2px;
+    }
+
+    .trust-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    /* PRIMARY ACTION BUTTONS */
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cta-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 16px;
+      border-radius: 16px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .cta-card:active {
+      transform: scale(0.985);
+    }
+
+    .cta-card-zalo {
+      background: linear-gradient(135deg, #0074ff 0%, #005ae0 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 10px 26px rgba(0, 104, 255, 0.34);
+    }
+
+    .cta-card-zalo:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(0, 104, 255, 0.44);
+    }
+
+    .cta-card-fb {
+      background-color: var(--surface);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+    }
+
+    .cta-card-fb:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-gold);
+      background-color: rgba(22, 37, 62, 0.9);
+    }
+
+    .cta-icon {
+      inline-size: 44px;
+      block-size: 44px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cta-icon-zalo {
+      background-color: #ffffff;
+      color: var(--zalo-blue);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+    }
+
+    .cta-icon-fb {
+      background-color: var(--fb-blue);
+      color: #ffffff;
+    }
+
+    .cta-copy {
+      flex: 1;
+      min-inline-size: 0;
+    }
+
+    .cta-title {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .cta-sub {
+      display: block;
+      margin-block-start: 2px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    .cta-card-fb .cta-sub {
+      color: var(--text-muted);
+    }
+
+    .cta-arrow {
+      color: rgba(255, 255, 255, 0.8);
+      flex-shrink: 0;
+    }
+
+    /* Copy Link Utility (In-App TikTok Browser Helper) */
+    .copy-helper-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      inline-size: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .copy-helper-btn:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: var(--border-gold);
+      color: #ffffff;
+    }
+
+    .copy-helper-btn.is-copied {
+      background-color: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #a7f3d0;
+    }
+
+    /* DEDICATED QR SECTION (3 CLEAN TABS) */
+    .panel-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-block-start: 2px solid var(--gold-500);
+      border-radius: 18px;
+      padding: 18px 16px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .panel-header {
+      text-align: center;
+      margin-block-end: 14px;
+    }
+
+    .panel-kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gold-400);
+      margin-block-end: 4px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .panel-hint {
+      margin: 5px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* 3 Segmented Tabs for FX / Coin / Personal QR */
+    .qr-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 4px;
+      border-radius: 12px;
+      background-color: rgba(5, 10, 18, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      margin-block-end: 16px;
+    }
+
+    .qr-tab-btn {
+      padding: 9px 6px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .qr-tab-btn:hover {
+      color: #ffffff;
+    }
+
+    .qr-tab-btn.is-active {
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+      color: #08111f;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.28);
+    }
+
+    .qr-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .qr-frame {
+      inline-size: 214px;
+      max-inline-size: 100%;
+      padding: 13px;
+      border-radius: 16px;
+      background-color: #ffffff;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .qr-frame:hover {
+      transform: scale(1.015);
+    }
+
+    .qr-frame img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .qr-caption-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .qr-caption-desc {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      max-inline-size: 320px;
+    }
+
+    .qr-action-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      inline-size: 100%;
+      margin-block-start: 2px;
+    }
+
+    .qr-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 10px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .qr-btn-primary {
+      background-color: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-400);
+    }
+
+    .qr-btn-primary:hover {
+      background-color: rgba(212, 175, 55, 0.22);
+    }
+
+    .qr-btn-secondary {
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .qr-btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    /* VALUE PROPOSITION CARD */
+    .value-card {
+      background-color: rgba(17, 29, 49, 0.56);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+
+    .value-heading {
+      margin: 0 0 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-400);
+    }
+
+    .value-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .value-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .value-check {
+      inline-size: 18px;
+      block-size: 18px;
+      border-radius: 50%;
+      background-color: var(--gold-soft);
+      color: var(--gold-400);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-block-start: 1px;
+    }
+
+    /* MINIMAL FOOTER */
+    .bio-footer {
+      text-align: center;
+      padding-block-start: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .bio-footer strong {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .bio-disclaimer {
+      margin: 0;
+      font-size: 11px;
+      color: #64748b;
+      line-height: 1.45;
+    }
+
+    /* FULL-SCREEN QR ZOOM DIALOG */
+    .qr-dialog {
+      inline-size: min(92dvw, 360px);
+      padding: 0;
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      background-color: #0e192b;
+      color: #ffffff;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+
+    .qr-dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .qr-dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    .qr-dialog::backdrop {
+      background: rgba(3, 7, 14, 0.78);
+      backdrop-filter: blur(5px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .qr-dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 18px;
+      border-block-end: 1px solid var(--border-subtle);
+    }
+
+    .qr-dialog-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold-400);
+    }
+
+    .qr-dialog-close {
+      inline-size: 32px;
+      block-size: 32px;
+      border-radius: 8px;
+      border: 0;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .qr-dialog-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .qr-dialog-whitebox {
+      inline-size: 256px;
+      max-inline-size: 100%;
+      padding: 14px;
+      border-radius: 16px;
+      background-color: #ffffff;
+    }
+
+    .qr-dialog-whitebox img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      display: block;
+    }
+
+    .qr-dialog-note {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main class="bio-shell">
+    <!-- TOP LIVE STATUS -->
+    <div class="top-live-row">
+      <span class="live-pill">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Kênh kết nối chính thức • Cập nhật mỗi ngày</span>
+      </span>
+    </div>
+
+    <!-- PROFILE HERO -->
+    <header class="profile-hero">
+      <div class="avatar-ring">
+        <img src="assets/avatar-martin.jpg" alt="Martin Nguyen" width="106" height="106">
+        <span class="verified-badge" title="Kênh chính thức" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-7.25 7.25a1 1 0 0 1-1.414 0l-3.5-3.5a1 1 0 1 1 1.414-1.414l2.793 2.793 6.543-6.543a1 1 0 0 1 1.414 0Z" clip-rule="evenodd"/>
+          </svg>
+        </span>
+      </div>
+
+      <h1 class="profile-name">MARTIN NGUYEN</h1>
+      <p class="profile-tagline">Tư duy Giao dịch Thực chiến - Volume &amp; Dòng tiền Thông minh</p>
+
+      <div class="trust-chips">
+        <span class="trust-chip">Volume &amp; Smart Money</span>
+        <span class="trust-chip">FX &amp; Coin</span>
+        <span class="trust-chip">Hỗ trợ 1-1</span>
+      </div>
+    </header>
+
+    <!-- PRIMARY DIRECT LINKS (ZALO + PAGE) -->
+    <section class="cta-stack" aria-label="Liên kết chính thức">
+      <a href="https://zalo.me/g/hfsslo055" target="_blank" rel="noopener noreferrer" class="cta-card cta-card-zalo">
+        <span class="cta-icon cta-icon-zalo" aria-hidden="true">Zalo</span>
+        <span class="cta-copy">
+          <span class="cta-title">Vào Nhóm Zalo Trực Tiếp</span>
+          <span class="cta-sub">Nhận nhận định Volume &amp; Dòng tiền hàng ngày</span>
+        </span>
+        <svg class="cta-arrow" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7.5 5 12.5 10 7.5 15"/>
+        </svg>
+      </a>
+
+      <button type="button" id="copy-zalo-link-btn" class="copy-helper-btn" data-copy-text="https://zalo.me/g/hfsslo055">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <span id="copy-zalo-link-label">Sao chép link Zalo (nếu TikTok không tự mở app)</span>
+      </button>
+
+      <a href="https://web.facebook.com/martinnguyentrade/" target="_blank" rel="noopener noreferrer" class="cta-card cta-card-fb">
+        <span class="cta-icon cta-icon-fb" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+            <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/>
+          </svg>
+        </span>
+        <span class="cta-copy">
+          <span class="cta-title">Fanpage Facebook Chính Thức</span>
+          <span class="cta-sub">Video phân tích, tư duy &amp; chia sẻ kiến thức thực chiến</span>
+        </span>
+        <svg class="cta-arrow" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7.5 5 12.5 10 7.5 15"/>
+        </svg>
+      </a>
+    </section>
+
+    <!-- DEDICATED QR CODE SECTION (SEPARATE & ULTRA-CLEAN) -->
+    <section class="panel-card" aria-labelledby="qr-section-heading">
+      <div class="panel-header">
+        <span class="panel-kicker">Quét mã trực tiếp</span>
+        <h2 id="qr-section-heading" class="panel-title">Tham Gia Nhóm &amp; Kết Nối Qua QR</h2>
+        <p class="panel-hint">Chọn nhóm bên dưới • Lưu ảnh QR về máy rồi mở Zalo chọn <strong>Quét từ thư viện</strong></p>
+      </div>
+
+      <div class="qr-tabs" role="tablist" aria-label="Chọn mã QR Zalo">
+        <button type="button" class="qr-tab-btn is-active" role="tab" aria-selected="true" data-qr-key="fx">Cộng đồng FX</button>
+        <button type="button" class="qr-tab-btn" role="tab" aria-selected="false" data-qr-key="coin">Cộng đồng Coin</button>
+        <button type="button" class="qr-tab-btn" role="tab" aria-selected="false" data-qr-key="personal">Zalo Cá nhân</button>
+      </div>
+
+      <div class="qr-stage">
+        <div class="qr-frame" id="qr-preview-trigger" role="button" tabindex="0" aria-label="Bấm để phóng to mã QR">
+          <img id="qr-active-img" src="assets/qr-zalo-fx.jpg" alt="Mã QR Zalo Cộng đồng FX — Martin Nguyen">
+        </div>
+
+        <div>
+          <h3 id="qr-active-title" class="qr-caption-title">Zalo Cộng đồng FX</h3>
+          <p id="qr-active-desc" class="qr-caption-desc">Góc nhìn XAU/USD &amp; Forex theo cấu trúc Volume, thanh khoản và dòng tiền tổ chức.</p>
+        </div>
+
+        <div class="qr-action-row">
+          <a id="qr-download-btn" href="assets/qr-zalo-fx.jpg" download="QR-Zalo-Cong-Dong-FX-Martin-Nguyen.jpg" class="qr-btn qr-btn-primary">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Lưu mã QR</span>
+          </a>
+          <button type="button" id="qr-zoom-btn" class="qr-btn qr-btn-secondary">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              <line x1="11" y1="8" x2="11" y2="14"/>
+              <line x1="8" y1="11" x2="14" y2="11"/>
+            </svg>
+            <span>Phóng to QR</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALUE SUMMARY -->
+    <section class="value-card" aria-labelledby="value-heading">
+      <h2 id="value-heading" class="value-heading">Giá trị chia sẻ tại cộng đồng</h2>
+      <ul class="value-list">
+        <li>
+          <span class="value-check" aria-hidden="true">✓</span>
+          <span>Phân tích cấu trúc thị trường theo <strong>Volume &amp; Dòng tiền Thông minh</strong> sát thực tế</span>
+        </li>
+        <li>
+          <span class="value-check" aria-hidden="true">✓</span>
+          <span>Tách biệt rõ 2 nhóm chuyên sâu: <strong>Cộng đồng FX</strong> và <strong>Cộng đồng Coin</strong></span>
+        </li>
+        <li>
+          <span class="value-check" aria-hidden="true">✓</span>
+          <span>Tư duy quản trị vốn kỷ luật &amp; hỗ trợ trao đổi trực tiếp 1-1 minh bạch</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- MINIMAL FOOTER -->
+    <footer class="bio-footer">
+      <div><strong>MARTIN NGUYEN</strong> • Hỗ trợ 08:00 – 22:00 hàng ngày</div>
+      <p class="bio-disclaimer">Mọi nhận định thị trường mang tính chất chia sẻ kiến thức và góc nhìn cá nhân, không phải lời khuyên đầu tư tài chính.</p>
+    </footer>
+  </main>
+
+  <!-- NATIVE DIALOG FOR FULL-SCREEN QR ZOOM -->
+  <dialog id="qr-zoom-dialog" class="qr-dialog" closedby="any" aria-labelledby="qr-dialog-title">
+    <div class="qr-dialog-head">
+      <h2 id="qr-dialog-title" class="qr-dialog-title">Zalo Cộng đồng FX</h2>
+      <form method="dialog">
+        <button type="submit" value="close" class="qr-dialog-close" autofocus aria-label="Đóng mã QR">✕</button>
+      </form>
+    </div>
+    <div class="qr-dialog-body">
+      <div class="qr-dialog-whitebox">
+        <img id="qr-dialog-img" src="assets/qr-zalo-fx.jpg" alt="Mã QR phóng to">
+      </div>
+      <p id="qr-dialog-note" class="qr-dialog-note">Mở Zalo → Quét mã QR hoặc chụp ảnh màn hình này để quét từ thư viện ảnh.</p>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const QR_DATA = {
+        fx: {
+          title: "Zalo Cộng đồng FX",
+          desc: "Góc nhìn XAU/USD & Forex theo cấu trúc Volume, thanh khoản và dòng tiền tổ chức.",
+          src: "assets/qr-zalo-fx.jpg",
+          filename: "QR-Zalo-Cong-Dong-FX-Martin-Nguyen.jpg",
+        },
+        coin: {
+          title: "Zalo Cộng đồng Coin",
+          desc: "Theo dõi dòng tiền Crypto (BTC, ETH, Altcoin), cấu trúc thanh khoản và quản trị vốn.",
+          src: "assets/qr-zalo-coin.jpg",
+          filename: "QR-Zalo-Cong-Dong-Coin-Martin-Nguyen.jpg",
+        },
+        personal: {
+          title: "Zalo Cá nhân — Martin Nguyen",
+          desc: "Kết nối trực tiếp 1-1 để trao đổi về phương pháp giao dịch và giải đáp thắc mắc.",
+          src: "assets/qr-zalo-ca-nhan.jpg",
+          filename: "QR-Zalo-Ca-Nhan-Martin-Nguyen.jpg",
+        },
+      };
+
+      let activeKey = "fx";
+      const qrImg = document.getElementById("qr-active-img");
+      const qrTitle = document.getElementById("qr-active-title");
+      const qrDesc = document.getElementById("qr-active-desc");
+      const qrDownload = document.getElementById("qr-download-btn");
+      const dialog = document.getElementById("qr-zoom-dialog");
+      const dialogTitle = document.getElementById("qr-dialog-title");
+      const dialogImg = document.getElementById("qr-dialog-img");
+
+      function selectQr(key) {
+        const item = QR_DATA[key];
+        if (!item) return;
+        activeKey = key;
+
+        document.querySelectorAll("[data-qr-key]").forEach((btn) => {
+          const isMatch = btn.dataset.qrKey === key;
+          btn.classList.toggle("is-active", isMatch);
+          btn.setAttribute("aria-selected", String(isMatch));
+        });
+
+        qrImg.src = item.src;
+        qrImg.alt = `${item.title} — Martin Nguyen`;
+        qrTitle.textContent = item.title;
+        qrDesc.textContent = item.desc;
+        qrDownload.href = item.src;
+        qrDownload.setAttribute("download", item.filename);
+      }
+
+      document.querySelectorAll("[data-qr-key]").forEach((btn) => {
+        btn.addEventListener("click", () => selectQr(btn.dataset.qrKey));
+      });
+
+      function openZoomDialog() {
+        const item = QR_DATA[activeKey];
+        if (!item || !dialog) return;
+        dialogTitle.textContent = item.title;
+        dialogImg.src = item.src;
+        dialogImg.alt = `${item.title} — Martin Nguyen`;
+        if (!dialog.open) dialog.showModal();
+      }
+
+      document.getElementById("qr-zoom-btn").addEventListener("click", openZoomDialog);
+      const previewTrigger = document.getElementById("qr-preview-trigger");
+      previewTrigger.addEventListener("click", openZoomDialog);
+      previewTrigger.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openZoomDialog();
+        }
+      });
+
+      // Native <dialog> light-dismiss fallback & returnValue reset
+      if (dialog) {
+        dialog.addEventListener("close", () => {
+          dialog.returnValue = "";
+        });
+        if (!("closedBy" in HTMLDialogElement.prototype)) {
+          const outside = (e) => {
+            const r = dialog.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          };
+          let pressedOutside = false;
+          dialog.addEventListener("pointerdown", (e) => {
+            pressedOutside = outside(e);
+          });
+          dialog.addEventListener("pointerup", (e) => {
+            if (pressedOutside && outside(e)) dialog.close();
+          });
+        }
+      }
+
+      // Copy Zalo link button
+      const copyBtn = document.getElementById("copy-zalo-link-btn");
+      const copyLabel = document.getElementById("copy-zalo-link-label");
+      if (copyBtn && copyLabel) {
+        const origText = copyLabel.textContent;
+        copyBtn.addEventListener("click", async () => {
+          const text = copyBtn.dataset.copyText || "https://zalo.me/g/hfsslo055";
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch (_) {
+            const tmp = document.createElement("input");
+            tmp.value = text;
+            document.body.appendChild(tmp);
+            tmp.select();
+            document.execCommand("copy");
+            tmp.remove();
+          }
+          copyLabel.textContent = "Đã sao chép link Zalo ✓ Dán vào Zalo để vào nhóm!";
+          copyBtn.classList.add("is-copied");
+          setTimeout(() => {
+            copyLabel.textContent = origText;
+            copyBtn.classList.remove("is-copied");
+          }, 2600);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

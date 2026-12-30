@@ -721,6 +721,7 @@ ${sitemapEntries.join("\n")}
   const robotsTxt = `User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /martin/
 
 Sitemap: ${SITE_ORIGIN}/sitemap.xml
 `;

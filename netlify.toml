@@ -6,3 +6,8 @@
   for = "/admin/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/martin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
